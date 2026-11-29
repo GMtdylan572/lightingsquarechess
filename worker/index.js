@@ -3,21 +3,33 @@
  * in wrangler.jsonc); every other request is served straight from site/dist.
  *
  * POST /api/signup  stores an email for event announcements in D1.
+ * GET  /api/entries/<slug>  the live entry lists for one event, read from
+ *      the Google Sheets named in site/src/data/live-events.json (and only
+ *      those). Cached at the edge for 60 seconds.
  * Works from fetch() (returns JSON) and from a plain form post without
  * JavaScript (redirects to /subscribed).
  */
+
+import { fetchEntries } from "../site/src/lib/entries.mjs";
+import liveEvents from "../site/src/data/live-events.json";
 
 const ROLES = new Set(["parent", "player", "coach", "school", "other"]);
 const INTERESTS = new Set(["quads", "championships", "girls-festival", "classes"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/signup") {
       if (request.method !== "POST") return json({ ok: false, error: "Use POST." }, 405);
       return signup(request, env);
+    }
+
+    const entriesMatch = url.pathname.match(/^\/api\/entries\/([a-z0-9-]+)\/?$/);
+    if (entriesMatch) {
+      if (request.method !== "GET") return json({ ok: false, error: "Use GET." }, 405);
+      return entries(entriesMatch[1], request, ctx);
     }
 
     if (url.pathname.startsWith("/api/")) return json({ ok: false, error: "Not found." }, 404);
@@ -78,4 +90,40 @@ function json(body, status = 200) {
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
+}
+
+const ENTRIES_TTL = 60;
+
+async function entries(slug, request, ctx) {
+  const event = liveEvents.events.find((e) => e.slug === slug);
+  if (!event) return json({ ok: false, error: "No such event." }, 404);
+
+  const cache = caches.default;
+  const cacheKey = new Request(new URL(`/api/entries/${slug}`, request.url).toString());
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+
+  // One sheet failing (unshared, renamed) must not hide the others.
+  const parts = await Promise.all(
+    event.parts.map(async (part) => {
+      try {
+        const list = await fetchEntries(part.sheet, { cf: { cacheTtl: ENTRIES_TTL, cacheEverything: true } });
+        return { key: part.key, entries: list };
+      } catch (err) {
+        console.error("entries fetch failed", slug, part.key, err);
+        return { key: part.key, entries: null, error: "This list could not be loaded just now." };
+      }
+    })
+  );
+
+  const ok = parts.some((p) => p.entries);
+  const response = new Response(JSON.stringify({ ok, slug, fetchedAt: new Date().toISOString(), parts }), {
+    status: ok ? 200 : 502,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": `public, max-age=${ENTRIES_TTL}`,
+    },
+  });
+  if (ok) ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  return response;
 }

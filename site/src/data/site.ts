@@ -132,7 +132,7 @@ export const girlsFestival = {
   venue: "Biblioteca Latinoamericana, Community Room, 921 S. 1st St., San José, CA 95110.",
   venueName: "Biblioteca Latinoamericana",
   register: "https://docs.google.com/forms/d/e/1FAIpQLSeZs7F64fvybTGejeLGYsyc1-Dd37lhgyYWRkMIV3DADNGyvQ/viewform",
-  entries: "https://docs.google.com/spreadsheets/u/1/d/1iDYYQIkG4VdFy6b_uqasb6qZ-jdoEmYAvcZoxJwbTtM/htmlview",
+  entries: "/events/girls-festival-2026",
   flyer: "/girls-festival-2026-flyer.pdf",
   onlineCloses: "Friday, December 18, 10:00 PM",
   onsite: "December 19, 9:00 AM",
@@ -341,6 +341,34 @@ export type UpcomingChampionship = {
   time?: string;
   venue?: string;
   format?: string;
+  blitzTime?: string;
+  /** The full announcement, shown on /championship once it is published. */
+  details?: ChampionshipDetails;
+};
+
+export type ChampionshipDetails = {
+  eligibility: string;
+  venueName: string;
+  address: string;
+  bring: string;
+  fee: string;
+  payment: string;
+  onlineCloses: string;
+  onsite: string;
+  lateFee: string;
+  refund: string;
+  rounds: number;
+  control: string;
+  roundTimes: string[];
+  lunchAfter: number;
+  sections: string[];
+  rating: string;
+  ratingNote: string;
+  playUp: string;
+  byes: string[];
+  prizeNote: string;
+  prizes: [string, string][];
+  taxNote: string;
 };
 
 export const upcomingChampionships: UpcomingChampionship[] = [
@@ -349,66 +377,95 @@ export const upcomingChampionships: UpcomingChampionship[] = [
     time: "9:30 AM – 5:30 PM",
     venue: "Hilton Garden Inn, 10741 N Wolfe Rd, Cupertino",
     format: "4-round Swiss + Blitz",
+    blitzTime: "6:30 PM",
+    details: {
+      eligibility: "Open to everyone",
+      venueName: "Hilton Garden Inn Cupertino",
+      address: "10741 North Wolfe Road, Cupertino, CA 95014",
+      bring: "Please bring your own chess clock and chess set.",
+      fee: "$40",
+      payment: "Zelle to lightningsquarechess@gmail.com",
+      onlineCloses: "Saturday, November 21, 10:00 PM",
+      onsite: "November 22, 9:00 AM",
+      lateFee: "$10 for registration after 10:00 PM on November 21",
+      refund: "No refunds for cancellations or withdrawals after 10:00 PM on November 21.",
+      rounds: 4,
+      control: "G/40 d5",
+      roundTimes: ["9:30 AM", "11:30 AM", "1:30 PM", "3:30 PM"],
+      lunchAfter: 2,
+      sections: ["1600+", "800–1599", "U800"],
+      rating: "US Chess Regular and Quick dual-rated",
+      ratingNote: "Current US Chess ratings are used for sections and pairings.",
+      playUp: "$10, for players within 200 points of the next section's cutoff",
+      byes: [
+        "Byes are available in any round for players who cannot play that round but want to stay in the tournament.",
+        "A maximum of two half-point byes per player.",
+        "Byes for rounds 1 to 3 must be requested 30 minutes before the official round time.",
+        "A round 4 bye must be requested before round 1 starts and cannot be withdrawn, to prevent prize-fund manipulation.",
+        "Late registrations receive a half-point bye for any missed round, up to two rounds.",
+      ],
+      prizeNote: "Based on 60 paid entries. Actual prizes may change with final registrations.",
+      prizes: [
+        ["1600+", "$200 / $150 / $100"],
+        ["800–1599", "$150 / $100 / $50"],
+        ["U800", "$100 / $75 / $40"],
+      ],
+      taxNote: "Per IRS rules, anyone receiving $2,000 or more in prizes in a calendar year must complete a W-9, and Lightning Square Chess will issue a 1099-MISC.",
+    },
     swiss: {
       register: "https://docs.google.com/forms/d/133QxwFMy79Vow1_XjP18E2JjJxdRWC1LbDc7SxMACoQ/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/14GYjlDTISQZN1a6A4tYTAAgDmm6eOdyfU32iJ5DhFKI",
+      entries: "/events/fall-championship-2026",
     },
     blitz: {
       register: "https://docs.google.com/forms/d/1848R09iWUh0qzg0rquVCyYB7LAx_6OU1SOVlxDCY_lA/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1oHbH7vzXrXup2Xx3xyxcBAI81QUonSio4s8s4msWCeE",
+      entries: "/events/fall-championship-2026#entries-blitz",
     },
   },
   {
     date: "2027-03-14", display: "March 14, 2027", season: "Winter", name: "Winter Championship 2027",
     swiss: {
       register: "https://docs.google.com/forms/d/1RgfkRXerC4z5E922BlJ91LNIu6q3W7wjyPWGr1yhtUY/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1ouDmjKGEsVkApqPX2SpUIwg86sP_IT-KWztYgyaM0lU",
+      entries: "/events/winter-championship-2027",
     },
     blitz: {
       register: "https://docs.google.com/forms/d/1NQI-3-hAokLFfqYuSn80XMOjNYfVXNRBjgJpddDawLc/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1VQzkEr_oWH-rwjPwCG2048WnTnqhaQCN2AAAW3-AqDY",
+      entries: "/events/winter-championship-2027#entries-blitz",
     },
   },
   {
     date: "2027-05-16", display: "May 16, 2027", season: "Spring", name: "Spring Championship 2027",
     swiss: {
       register: "https://docs.google.com/forms/d/1KLvj4af_V7u2KMlob77LmlkU6wpP-uFjKqvLYk8Gvxs/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1mPU2JzVSn27q3N8u9eBiyy3LkpSTg5uIRtTrqAOhbWc",
+      entries: "/events/spring-championship-2027",
     },
     blitz: {
       register: "https://docs.google.com/forms/d/1sH8FukNkHEmJ3xi4ncpSbILPTLA-wMtlSSZJMWKP7MM/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1mk_3e5zNkt8uX5O5HstQEWBI-42AkUTW5q4Upzurz3g",
+      entries: "/events/spring-championship-2027#entries-blitz",
     },
   },
   {
     date: "2027-08-08", display: "August 8, 2027", season: "Summer", name: "Summer Championship 2027",
     swiss: {
       register: "https://docs.google.com/forms/d/1YYOPSwwpXzuQMUwYnAEkEtfe_DSb3MtQfqcLvB_1fM8/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1MOEjqKgJXc-subya703qB71lMJkSQ7sgD4gLRwPB_rA",
+      entries: "/events/summer-championship-2027",
     },
     blitz: {
       register: "https://docs.google.com/forms/d/1u-Vk7lpb5dToPtaTtaFDvSpcRckoxyGvK57M816VAEc/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1QI9mm9ZdXsESr3f2T-V3c20a6Ra2LonQj_Nk65jzeD4",
+      entries: "/events/summer-championship-2027#entries-blitz",
     },
   },
   {
     date: "2027-11-21", display: "November 21, 2027", season: "Fall", name: "Fall Championship 2027",
     swiss: {
       register: "https://docs.google.com/forms/d/1mTaaEzYhxyLG2Fs-3BatPGnKj2q9MF-udsU5CAtQwLI/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1XgTPDLL7avnfi5MOKK_kAk439byzCJYaNLqkZ4Tc32Y",
+      entries: "/events/fall-championship-2027",
     },
     blitz: {
       register: "https://docs.google.com/forms/d/1sSJQptf4BFL9MfSjZa-_VbkwU48ILv_B8Fm8mDpCj1Q/viewform",
-      entries: "https://docs.google.com/spreadsheets/d/1DfuUipgpkrp4vaDD8otmdNHb-OIEwU1ZIMG5EOJY1-0",
+      entries: "/events/fall-championship-2027#entries-blitz",
     },
   },
 ];
-
-/* True until the event's day is over in California. Comparing against a bare
-   "2026-11-22" (midnight UTC) would retire an event at 4 PM the day before. */
-export function isUpcoming(isoDate: string, now = new Date()) {
-  return new Date(`${isoDate}T23:59:59-08:00`) >= now;
-}
 
 export const championship = {
   date: "August 9, 2026",
@@ -907,17 +964,22 @@ export const quadFaq = [
   },
 ];
 
+/* True until the event's day is over in California. Comparing against a bare
+   "2026-11-22" (midnight UTC) would retire an event at 4 PM the day before. */
+export function isUpcoming(isoDate: string, now = new Date()) {
+  return new Date(`${isoDate}T23:59:59-08:00`) >= now;
+}
+
 /* The soonest event that is still taking entries, for the register button
    in the header and menu. Quads first if one is scheduled, then the
    championship, then the girls festival. */
 export function nextRegistration() {
-  const today = new Date(new Date().toISOString().slice(0, 10));
   const options = [
     ...upcomingQuads.map((q) => ({ date: q.date, label: `Register for ${q.name}`, button: "Register for a quad", href: q.register })),
     ...upcomingChampionships.map((c) => ({ date: c.date, label: `Register for the ${c.name}`, button: "Register: Championship", href: c.swiss.register })),
     { date: girlsFestival.date, label: `Register for the ${girlsFestival.name}`, button: "Register: Girls Festival", href: girlsFestival.register },
   ];
   return options
-    .filter((o) => o.href && new Date(o.date) >= today)
+    .filter((o) => o.href && isUpcoming(o.date))
     .sort((a, b) => a.date.localeCompare(b.date))[0];
 }

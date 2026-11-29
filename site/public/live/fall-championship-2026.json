@@ -1,0 +1,724 @@
+{
+  "notice": "Round 4, the final round, is under way. Standings are after Round 3.",
+  "rounds": [
+    {
+      "part": "swiss",
+      "round": 1,
+      "section": "800-1599",
+      "games": [
+        {
+          "board": 1,
+          "white": "Aaden Cao",
+          "black": "Juncheng Jia",
+          "result": "0-1"
+        },
+        {
+          "board": 2,
+          "white": "Nova Xie",
+          "black": "Rishi Kaushik",
+          "result": "1-0"
+        },
+        {
+          "board": 3,
+          "white": "Mark Zhang",
+          "black": "Venpa Ram Kumar",
+          "result": "0-1"
+        },
+        {
+          "board": 4,
+          "white": "Jinchen Wang",
+          "black": "Celina Liang",
+          "result": "1-0"
+        },
+        {
+          "board": 5,
+          "white": "Mia Zhang",
+          "black": "Terence Cheng",
+          "result": "0-1"
+        },
+        {
+          "board": 6,
+          "white": "Qinglin Ma",
+          "black": "Anagha Gautham",
+          "result": "1-0"
+        },
+        {
+          "board": 7,
+          "white": "Santhrupth Gopinath",
+          "black": "Sia Kurkure",
+          "result": "1/2-1/2"
+        },
+        {
+          "board": 8,
+          "white": "Ronak Pattnaik",
+          "black": "Aarav Bapat",
+          "result": "1-0"
+        },
+        {
+          "board": 9,
+          "white": "Dean Chen",
+          "black": "Leo Liao",
+          "result": "0-1"
+        },
+        {
+          "board": 10,
+          "white": "Adhvith Gautham",
+          "black": "Asher Ji",
+          "result": "1-0"
+        },
+        {
+          "board": 11,
+          "white": "Evelyn Lu",
+          "black": "Atharva Kudva",
+          "result": "1/2-1/2"
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "round": 1,
+      "section": "U800",
+      "games": [
+        {
+          "board": 12,
+          "white": "Shriya Praveen",
+          "black": "Shengjun Sun",
+          "result": "1-0"
+        },
+        {
+          "board": 13,
+          "white": "Bhuvan Tej Madala",
+          "black": "Felix Wu",
+          "result": "1-0"
+        },
+        {
+          "board": 14,
+          "white": "Asher Wu",
+          "black": "Collina Ke",
+          "result": "0-1"
+        },
+        {
+          "board": 15,
+          "white": "Ruizhe Ping",
+          "black": "Nolan Yao",
+          "result": "1-0"
+        },
+        {
+          "board": 16,
+          "white": "William Xu",
+          "black": "Daniel Wu",
+          "result": "0-1"
+        },
+        {
+          "board": 17,
+          "white": "Saharsh Gupta",
+          "black": "Samrudh Iyer",
+          "result": "1-0"
+        },
+        {
+          "board": 18,
+          "white": "Chelsea Pan",
+          "black": "Elbert Lu",
+          "result": "0-1"
+        },
+        {
+          "board": 19,
+          "white": "Jay Yan",
+          "black": "Shresth Prakash",
+          "result": "0-1"
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "round": 2,
+      "section": "800-1599",
+      "games": [
+        {
+          "board": 1,
+          "white": "Juncheng Jia",
+          "black": "Qinglin Ma",
+          "result": "1-0"
+        },
+        {
+          "board": 2,
+          "white": "Terence Cheng",
+          "black": "Nova Xie",
+          "result": "0-1"
+        },
+        {
+          "board": 3,
+          "white": "Venpa Ram Kumar",
+          "black": "Ronak Pattnaik",
+          "result": "0-1"
+        },
+        {
+          "board": 4,
+          "white": "Leo Liao",
+          "black": "Jinchen Wang",
+          "result": "0-1"
+        },
+        {
+          "board": 5,
+          "white": "Sia Kurkure",
+          "black": "Adhvith Gautham",
+          "result": "1-0"
+        },
+        {
+          "board": 6,
+          "white": "Atharva Kudva",
+          "black": "Santhrupth Gopinath",
+          "result": "1-0"
+        },
+        {
+          "board": 7,
+          "white": "Rishi Kaushik",
+          "black": "Evelyn Lu",
+          "result": "1-0"
+        },
+        {
+          "board": 8,
+          "white": "Anagha Gautham",
+          "black": "Aaden Cao",
+          "result": "0-1"
+        },
+        {
+          "board": 9,
+          "white": "Aarav Bapat",
+          "black": "Mark Zhang",
+          "result": "0-1"
+        },
+        {
+          "board": 10,
+          "white": "Celina Liang",
+          "black": "Dean Chen",
+          "result": "0-1"
+        },
+        {
+          "board": 11,
+          "white": "Asher Ji",
+          "black": "Mia Zhang",
+          "result": "0-1"
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "round": 2,
+      "section": "U800",
+      "games": [
+        {
+          "board": 12,
+          "white": "Elbert Lu",
+          "black": "Bhuvan Tej Madala",
+          "result": "0-1"
+        },
+        {
+          "board": 13,
+          "white": "Collina Ke",
+          "black": "Saharsh Gupta",
+          "result": "1-0"
+        },
+        {
+          "board": 14,
+          "white": "Shresth Prakash",
+          "black": "Ruizhe Ping",
+          "result": "0-1"
+        },
+        {
+          "board": 15,
+          "white": "Daniel Wu",
+          "black": "Shriya Praveen",
+          "result": "0-1"
+        },
+        {
+          "board": 16,
+          "white": "Shengjun Sun",
+          "black": "William Xu",
+          "result": "1-0"
+        },
+        {
+          "board": 17,
+          "white": "Nolan Yao",
+          "black": "Jay Yan",
+          "result": "1-0"
+        },
+        {
+          "board": 18,
+          "white": "Felix Wu",
+          "black": "Chelsea Pan",
+          "result": "0-1"
+        },
+        {
+          "board": 19,
+          "white": "Samrudh Iyer",
+          "black": "Asher Wu",
+          "result": "0-1"
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "round": 3,
+      "section": "800-1599",
+      "games": [
+        {
+          "board": 1,
+          "white": "Jinchen Wang",
+          "black": "Juncheng Jia",
+          "result": "1-0"
+        },
+        {
+          "board": 2,
+          "white": "Nova Xie",
+          "black": "Ronak Pattnaik",
+          "result": "0-1"
+        },
+        {
+          "board": 3,
+          "white": "Atharva Kudva",
+          "black": "Sia Kurkure",
+          "result": "0-1"
+        },
+        {
+          "board": 4,
+          "white": "Aaden Cao",
+          "black": "Venpa Ram Kumar",
+          "result": "0-1"
+        },
+        {
+          "board": 5,
+          "white": "Mark Zhang",
+          "black": "Terence Cheng",
+          "result": "0-1"
+        },
+        {
+          "board": 6,
+          "white": "Qinglin Ma",
+          "black": "Rishi Kaushik",
+          "result": "1-0"
+        },
+        {
+          "board": 7,
+          "white": "Mia Zhang",
+          "black": "Leo Liao",
+          "result": "0-1"
+        },
+        {
+          "board": 8,
+          "white": "Adhvith Gautham",
+          "black": "Dean Chen",
+          "result": "0-1"
+        },
+        {
+          "board": 9,
+          "white": "Santhrupth Gopinath",
+          "black": "Evelyn Lu",
+          "result": "0-1"
+        },
+        {
+          "board": 10,
+          "white": "Aarav Bapat",
+          "black": "Celina Liang",
+          "result": "1-0"
+        },
+        {
+          "board": 11,
+          "white": "Asher Ji",
+          "black": "Anagha Gautham",
+          "result": "0-1"
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "round": 3,
+      "section": "U800",
+      "games": [
+        {
+          "board": 12,
+          "white": "Bhuvan Tej Madala",
+          "black": "Ruizhe Ping",
+          "result": "1-0"
+        },
+        {
+          "board": 13,
+          "white": "Shriya Praveen",
+          "black": "Collina Ke",
+          "result": "0-1"
+        },
+        {
+          "board": 14,
+          "white": "Asher Wu",
+          "black": "Shengjun Sun",
+          "result": "0-1"
+        },
+        {
+          "board": 15,
+          "white": "Chelsea Pan",
+          "black": "Daniel Wu",
+          "result": "0-1"
+        },
+        {
+          "board": 16,
+          "white": "Saharsh Gupta",
+          "black": "Nolan Yao",
+          "result": "0-1"
+        },
+        {
+          "board": 17,
+          "white": "Shresth Prakash",
+          "black": "Elbert Lu",
+          "result": "0-1"
+        },
+        {
+          "board": 18,
+          "white": "Jay Yan",
+          "black": "Samrudh Iyer",
+          "result": "1-0"
+        },
+        {
+          "board": 19,
+          "white": "William Xu",
+          "black": "Felix Wu",
+          "result": "1-0"
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "round": 4,
+      "section": "800-1599",
+      "games": [
+        {
+          "board": 1,
+          "white": "Ronak Pattnaik",
+          "black": "Jinchen Wang",
+          "result": ""
+        },
+        {
+          "board": 2,
+          "white": "Sia Kurkure",
+          "black": "Juncheng Jia",
+          "result": ""
+        },
+        {
+          "board": 3,
+          "white": "Leo Liao",
+          "black": "Nova Xie",
+          "result": ""
+        },
+        {
+          "board": 4,
+          "white": "Venpa Ram Kumar",
+          "black": "Qinglin Ma",
+          "result": ""
+        },
+        {
+          "board": 5,
+          "white": "Dean Chen",
+          "black": "Terence Cheng",
+          "result": ""
+        },
+        {
+          "board": 6,
+          "white": "Adhvith Gautham",
+          "black": "Atharva Kudva",
+          "result": ""
+        },
+        {
+          "board": 7,
+          "white": "Evelyn Lu",
+          "black": "Aaden Cao",
+          "result": ""
+        },
+        {
+          "board": 8,
+          "white": "Rishi Kaushik",
+          "black": "Mia Zhang",
+          "result": ""
+        },
+        {
+          "board": 9,
+          "white": "Anagha Gautham",
+          "black": "Mark Zhang",
+          "result": ""
+        },
+        {
+          "board": 10,
+          "white": "Santhrupth Gopinath",
+          "black": "Aarav Bapat",
+          "result": ""
+        },
+        {
+          "board": 11,
+          "white": "Celina Liang",
+          "black": "Asher Ji",
+          "result": ""
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "round": 4,
+      "section": "U800",
+      "games": [
+        {
+          "board": 12,
+          "white": "Collina Ke",
+          "black": "Bhuvan Tej Madala",
+          "result": ""
+        },
+        {
+          "board": 13,
+          "white": "Shengjun Sun",
+          "black": "Elbert Lu",
+          "result": ""
+        },
+        {
+          "board": 14,
+          "white": "Daniel Wu",
+          "black": "Nolan Yao",
+          "result": ""
+        },
+        {
+          "board": 15,
+          "white": "Saharsh Gupta",
+          "black": "Shriya Praveen",
+          "result": ""
+        },
+        {
+          "board": 16,
+          "white": "Chelsea Pan",
+          "black": "Jay Yan",
+          "result": ""
+        },
+        {
+          "board": 17,
+          "white": "William Xu",
+          "black": "Shresth Prakash",
+          "result": ""
+        },
+        {
+          "board": 18,
+          "white": "Felix Wu",
+          "black": "Asher Wu",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Samrudh Iyer"
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "part": "swiss",
+      "afterRound": 3,
+      "section": "800-1599",
+      "final": false,
+      "rows": [
+        {
+          "name": "Jinchen Wang",
+          "score": 3,
+          "place": 1
+        },
+        {
+          "name": "Ronak Pattnaik",
+          "score": 3,
+          "place": 1
+        },
+        {
+          "name": "Sia Kurkure",
+          "score": 2.5,
+          "place": 3
+        },
+        {
+          "name": "Juncheng Jia",
+          "score": 2,
+          "place": 4
+        },
+        {
+          "name": "Nova Xie",
+          "score": 2,
+          "place": 4
+        },
+        {
+          "name": "Venpa Ram Kumar",
+          "score": 2,
+          "place": 4
+        },
+        {
+          "name": "Terence Cheng",
+          "score": 2,
+          "place": 4
+        },
+        {
+          "name": "Qinglin Ma",
+          "score": 2,
+          "place": 4
+        },
+        {
+          "name": "Leo Liao",
+          "score": 2,
+          "place": 4
+        },
+        {
+          "name": "Dean Chen",
+          "score": 2,
+          "place": 4
+        },
+        {
+          "name": "Atharva Kudva",
+          "score": 1.5,
+          "place": 11
+        },
+        {
+          "name": "Evelyn Lu",
+          "score": 1.5,
+          "place": 11
+        },
+        {
+          "name": "Adhvith Gautham",
+          "score": 1,
+          "place": 13
+        },
+        {
+          "name": "Aaden Cao",
+          "score": 1,
+          "place": 13
+        },
+        {
+          "name": "Rishi Kaushik",
+          "score": 1,
+          "place": 13
+        },
+        {
+          "name": "Mark Zhang",
+          "score": 1,
+          "place": 13
+        },
+        {
+          "name": "Mia Zhang",
+          "score": 1,
+          "place": 13
+        },
+        {
+          "name": "Anagha Gautham",
+          "score": 1,
+          "place": 13
+        },
+        {
+          "name": "Aarav Bapat",
+          "score": 1,
+          "place": 13
+        },
+        {
+          "name": "Santhrupth Gopinath",
+          "score": 0.5,
+          "place": 20
+        },
+        {
+          "name": "Celina Liang",
+          "score": 0,
+          "place": 21
+        },
+        {
+          "name": "Asher Ji",
+          "score": 0,
+          "place": 21
+        }
+      ]
+    },
+    {
+      "part": "swiss",
+      "afterRound": 3,
+      "section": "U800",
+      "final": false,
+      "rows": [
+        {
+          "name": "Bhuvan Tej Madala",
+          "score": 3,
+          "place": 1
+        },
+        {
+          "name": "Collina Ke",
+          "score": 3,
+          "place": 1
+        },
+        {
+          "name": "Shengjun Sun",
+          "score": 2,
+          "place": 3
+        },
+        {
+          "name": "Ruizhe Ping",
+          "score": 2,
+          "tiebreaks": "Withdrew",
+          "place": 3
+        },
+        {
+          "name": "Daniel Wu",
+          "score": 2,
+          "place": 3
+        },
+        {
+          "name": "Elbert Lu",
+          "score": 2,
+          "place": 3
+        },
+        {
+          "name": "Shriya Praveen",
+          "score": 2,
+          "place": 3
+        },
+        {
+          "name": "Nolan Yao",
+          "score": 2,
+          "place": 3
+        },
+        {
+          "name": "Saharsh Gupta",
+          "score": 1,
+          "place": 9
+        },
+        {
+          "name": "Jay Yan",
+          "score": 1,
+          "place": 9
+        },
+        {
+          "name": "Asher Wu",
+          "score": 1,
+          "place": 9
+        },
+        {
+          "name": "William Xu",
+          "score": 1,
+          "place": 9
+        },
+        {
+          "name": "Chelsea Pan",
+          "score": 1,
+          "place": 9
+        },
+        {
+          "name": "Shresth Prakash",
+          "score": 1,
+          "place": 9
+        },
+        {
+          "name": "Felix Wu",
+          "score": 0,
+          "place": 15
+        },
+        {
+          "name": "Samrudh Iyer",
+          "score": 0,
+          "place": 15
+        }
+      ]
+    }
+  ],
+  "updated": "2026-11-22T23:17:13.407Z"
+}

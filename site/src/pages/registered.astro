@@ -3,10 +3,10 @@
    confirmation message. Fireworks on arrival, then the next steps. */
 import Base from "@/layouts/Base.astro";
 import Bolt from "@/components/Bolt.astro";
-import { org, upcomingQuads, upcomingChampionships } from "@/data/site";
+import { org, upcomingQuads, upcomingChampionships, isUpcoming } from "@/data/site";
 
 const quad = upcomingQuads[0];
-const champ = upcomingChampionships.find((e) => new Date(e.date) >= new Date()) ?? upcomingChampionships[0];
+const champ = upcomingChampionships.find((e) => isUpcoming(e.date)) ?? upcomingChampionships[0];
 ---
 <Base
   title="You're registered"
@@ -43,7 +43,7 @@ const champ = upcomingChampionships.find((e) => new Date(e.date) >= new Date()) 
           <p class="font-semibold">{quad.display}</p>
           <p class="text-[0.88rem] text-muted-foreground">{quad.venue.name}</p>
           {quad.entries && (
-            <a href={quad.entries} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex text-[0.9rem] font-medium text-primary hover:underline">
+            <a href={quad.entries} class="mt-3 inline-flex text-[0.9rem] font-medium text-primary hover:underline">
               Live entries
             </a>
           )}

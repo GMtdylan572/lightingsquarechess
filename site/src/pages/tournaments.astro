@@ -4,10 +4,10 @@ import PageHeader from "@/components/PageHeader.astro";
 import QuadActions from "@/components/QuadActions.astro";
 import Bolt from "@/components/Bolt.astro";
 import ResultsArchive from "@/components/ResultsArchive";
-import { latestQuadResults, upcomingQuads, pastQuads, championshipSeries, upcomingChampionships, legacyEvents, girlsFestival, org } from "@/data/site";
+import { latestQuadResults, upcomingQuads, pastQuads, championshipSeries, upcomingChampionships, legacyEvents, girlsFestival, org, isUpcoming } from "@/data/site";
 
 const next = upcomingQuads[0];
-const nextChampionships = upcomingChampionships.filter((e) => new Date(e.date) >= new Date());
+const nextChampionships = upcomingChampionships.filter((e) => isUpcoming(e.date));
 ---
 <Base
   title="Tournaments"

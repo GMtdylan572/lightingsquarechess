@@ -1,0 +1,147 @@
+---
+/**
+ * The full announcement for one championship: when and where, registration,
+ * the Swiss format, byes, prizes and the evening blitz. Text comes from the
+ * club's registration form, kept in `details` in src/data/site.ts.
+ */
+import type { UpcomingChampionship } from "@/data/site";
+
+interface Props {
+  event: UpcomingChampionship & { details: NonNullable<UpcomingChampionship["details"]> };
+}
+const { event } = Astro.props;
+const d = event.details;
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.venueName}, ${d.address}`)}`;
+
+const Row = (label: string, value: string) => ({ label, value });
+const registration = [
+  Row("Entry fee", d.fee),
+  Row("Payment", d.payment),
+  Row("Online registration closes", d.onlineCloses),
+  Row("Onsite registration", d.onsite),
+  Row("Late fee", d.lateFee),
+  Row("Refunds", d.refund),
+];
+const format = [
+  Row("Format", `Swiss, ${d.rounds} rounds`),
+  Row("Time control", d.control),
+  Row("Sections", d.sections.join(", ")),
+  Row("Rating", d.rating),
+  Row("Play-up fee", d.playUp),
+];
+---
+<section id="details" aria-labelledby="details-heading" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-14">
+  <h2 id="details-heading" class="label mb-6">{event.name}: everything you need</h2>
+
+  <!-- The four facts parents ask about most, readable at a glance. -->
+  <dl class="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+    <div class="bg-card p-5">
+      <dt class="label mb-1">Date</dt>
+      <dd class="font-heading text-xl font-semibold">{event.display}</dd>
+      <dd class="mt-1 text-[0.9rem] text-muted-foreground">{d.eligibility}</dd>
+    </div>
+    <div class="bg-card p-5">
+      <dt class="label mb-1">Swiss</dt>
+      <dd class="font-heading text-xl font-semibold">Round 1 at {d.roundTimes[0]}</dd>
+      <dd class="mt-1 text-[0.9rem] text-muted-foreground">Check in from {d.onsite.split(", ").pop()}</dd>
+    </div>
+    <div class="bg-card p-5">
+      <dt class="label mb-1">Blitz</dt>
+      <dd class="font-heading text-xl font-semibold">{event.blitzTime ? `Starts ${event.blitzTime}` : "Evening"}</dd>
+      <dd class="mt-1 text-[0.9rem] text-muted-foreground">Same venue, entered separately</dd>
+    </div>
+    <div class="bg-card p-5">
+      <dt class="label mb-1">Venue</dt>
+      <dd class="font-heading text-xl font-semibold">{d.venueName}</dd>
+      <dd class="mt-1 text-[0.9rem] text-muted-foreground">
+        <a href={mapUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-primary">{d.address}</a>
+      </dd>
+    </div>
+  </dl>
+  <p class="mt-4 rounded-sm border border-primary/30 bg-primary/5 px-4 py-3 text-[0.95rem] font-medium">{d.bring}</p>
+
+  <div class="mt-10 grid gap-10 lg:grid-cols-2 [&>*]:min-w-0">
+    <div>
+      <h3 class="mb-4 font-heading text-2xl font-semibold">Registration</h3>
+      <dl class="divide-y divide-border border-y border-border">
+        {registration.map((r) => (
+          <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3">
+            <dt class="text-[0.9rem] text-muted-foreground">{r.label}</dt>
+            <dd class="break-words text-[0.95rem] [overflow-wrap:anywhere]">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <a href={event.swiss.register} target="_blank" rel="noopener noreferrer"
+           class="inline-flex h-11 items-center rounded-sm bg-primary px-5 text-[0.92rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+          Register: Swiss
+        </a>
+        <a href={event.blitz.register} target="_blank" rel="noopener noreferrer"
+           class="inline-flex h-11 items-center rounded-sm border border-input px-5 text-[0.92rem] font-medium transition-colors hover:bg-accent">
+          Register: Blitz
+        </a>
+        <a href={event.swiss.entries}
+           class="inline-flex h-11 items-center rounded-sm border border-input px-5 text-[0.92rem] font-medium transition-colors hover:bg-accent">
+          Entries and pairings
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="mb-4 font-heading text-2xl font-semibold">Swiss tournament</h3>
+      <dl class="divide-y divide-border border-y border-border">
+        {format.map((r) => (
+          <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3">
+            <dt class="text-[0.9rem] text-muted-foreground">{r.label}</dt>
+            <dd class="break-words text-[0.95rem] [overflow-wrap:anywhere]">{r.value}</dd>
+          </div>
+        ))}
+        <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3">
+          <dt class="text-[0.9rem] text-muted-foreground">Round times</dt>
+          <dd>
+            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.88rem]">
+              {d.roundTimes.map((t, i) => (
+                <>
+                  <li><span class="text-muted-foreground">R{i + 1}</span> {t}</li>
+                  {i + 1 === d.lunchAfter && <li class="font-sans text-[0.85rem] italic text-muted-foreground">lunch</li>}
+                </>
+              ))}
+            </ol>
+          </dd>
+        </div>
+      </dl>
+      <p class="mt-3 text-[0.88rem] text-muted-foreground">{d.ratingNote}</p>
+    </div>
+
+    <div>
+      <h3 class="mb-4 font-heading text-2xl font-semibold">Cash prizes</h3>
+      <table class="w-full border-y border-border text-left">
+        <thead>
+          <tr class="text-[0.72rem] uppercase tracking-wider text-muted-foreground">
+            <th class="py-2.5 font-medium">Section</th>
+            <th class="py-2.5 text-right font-medium">1st / 2nd / 3rd</th>
+          </tr>
+        </thead>
+        <tbody>
+          {d.prizes.map(([section, amount]) => (
+            <tr class="border-t border-border">
+              <td class="py-3 font-medium">{section}</td>
+              <td class="py-3 text-right font-mono">{amount}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-3 text-[0.88rem] text-muted-foreground">{d.prizeNote}</p>
+      <p class="mt-2 text-[0.82rem] text-muted-foreground">{d.taxNote}</p>
+    </div>
+
+    <div>
+      <h3 class="mb-4 font-heading text-2xl font-semibold">Byes</h3>
+      <ul class="space-y-2.5 text-[0.95rem]">
+        {d.byes.map((b) => (
+          <li class="flex gap-3"><span aria-hidden="true" class="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary"></span>{b}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

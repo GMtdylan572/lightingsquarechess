@@ -1,0 +1,129 @@
+{
+  "_comment": "Events with an on-site live page at /events/<slug>. Each part is one Google Sheet entry list (shared as 'anyone with the link can view'). The Worker reads only the sheets listed here, so this file is also its allowlist. Pairings and standings go in site/public/live/<slug>.json (see scripts/post-live.mjs).",
+  "events": [
+    {
+      "slug": "fall-championship-2026",
+      "name": "Fall Championship 2026",
+      "date": "2026-11-22",
+      "display": "Sunday, November 22, 2026",
+      "venue": "Hilton Garden Inn, 10741 N Wolfe Rd, Cupertino",
+      "time": "Swiss round 1 at 9:30 AM · Blitz at 6:30 PM",
+      "info": "/championship#details",
+      "parts": [
+        {
+          "key": "swiss",
+          "label": "Swiss",
+          "detail": "4-round rated Swiss",
+          "sheet": "14GYjlDTISQZN1a6A4tYTAAgDmm6eOdyfU32iJ5DhFKI"
+        },
+        {
+          "key": "blitz",
+          "label": "Blitz",
+          "detail": "Evening blitz, 6:30 PM",
+          "sheet": "1oHbH7vzXrXup2Xx3xyxcBAI81QUonSio4s8s4msWCeE"
+        }
+      ]
+    },
+    {
+      "slug": "girls-festival-2026",
+      "name": "All Girls Winter Chess Festival",
+      "date": "2026-12-19",
+      "display": "Saturday, December 19, 2026",
+      "venue": "Biblioteca Latinoamericana, 921 S. 1st St., San José",
+      "time": "Round 1 at 10:00 AM",
+      "info": "/girls-festival",
+      "parts": [
+        {
+          "key": "festival",
+          "label": "Festival",
+          "detail": "5-round Swiss, G/30 d5",
+          "sheet": "1iDYYQIkG4VdFy6b_uqasb6qZ-jdoEmYAvcZoxJwbTtM"
+        }
+      ]
+    },
+    {
+      "slug": "winter-championship-2027",
+      "name": "Winter Championship 2027",
+      "date": "2027-03-14",
+      "display": "Sunday, March 14, 2027",
+      "info": "/championship",
+      "parts": [
+        {
+          "key": "swiss",
+          "label": "Swiss",
+          "detail": "Rated Swiss",
+          "sheet": "1ouDmjKGEsVkApqPX2SpUIwg86sP_IT-KWztYgyaM0lU"
+        },
+        {
+          "key": "blitz",
+          "label": "Blitz",
+          "detail": "Evening blitz",
+          "sheet": "1VQzkEr_oWH-rwjPwCG2048WnTnqhaQCN2AAAW3-AqDY"
+        }
+      ]
+    },
+    {
+      "slug": "spring-championship-2027",
+      "name": "Spring Championship 2027",
+      "date": "2027-05-16",
+      "display": "Sunday, May 16, 2027",
+      "info": "/championship",
+      "parts": [
+        {
+          "key": "swiss",
+          "label": "Swiss",
+          "detail": "Rated Swiss",
+          "sheet": "1mPU2JzVSn27q3N8u9eBiyy3LkpSTg5uIRtTrqAOhbWc"
+        },
+        {
+          "key": "blitz",
+          "label": "Blitz",
+          "detail": "Evening blitz",
+          "sheet": "1mk_3e5zNkt8uX5O5HstQEWBI-42AkUTW5q4Upzurz3g"
+        }
+      ]
+    },
+    {
+      "slug": "summer-championship-2027",
+      "name": "Summer Championship 2027",
+      "date": "2027-08-08",
+      "display": "Sunday, August 8, 2027",
+      "info": "/championship",
+      "parts": [
+        {
+          "key": "swiss",
+          "label": "Swiss",
+          "detail": "Rated Swiss",
+          "sheet": "1MOEjqKgJXc-subya703qB71lMJkSQ7sgD4gLRwPB_rA"
+        },
+        {
+          "key": "blitz",
+          "label": "Blitz",
+          "detail": "Evening blitz",
+          "sheet": "1QI9mm9ZdXsESr3f2T-V3c20a6Ra2LonQj_Nk65jzeD4"
+        }
+      ]
+    },
+    {
+      "slug": "fall-championship-2027",
+      "name": "Fall Championship 2027",
+      "date": "2027-11-21",
+      "display": "Sunday, November 21, 2027",
+      "info": "/championship",
+      "parts": [
+        {
+          "key": "swiss",
+          "label": "Swiss",
+          "detail": "Rated Swiss",
+          "sheet": "1XgTPDLL7avnfi5MOKK_kAk439byzCJYaNLqkZ4Tc32Y"
+        },
+        {
+          "key": "blitz",
+          "label": "Blitz",
+          "detail": "Evening blitz",
+          "sheet": "1DfuUipgpkrp4vaDD8otmdNHb-OIEwU1ZIMG5EOJY1-0"
+        }
+      ]
+    }
+  ]
+}

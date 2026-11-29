@@ -6,7 +6,8 @@
     "build": "npm --prefix site ci && npm --prefix site run build",
     "deploy": "npm run build && wrangler deploy",
     "deploy:only": "wrangler deploy",
-    "signups": "node scripts/export-signups.mjs"
+    "signups": "node scripts/export-signups.mjs",
+    "post": "node scripts/post-live.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.123.0"

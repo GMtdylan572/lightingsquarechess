@@ -2,10 +2,11 @@
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import Bolt from "@/components/Bolt.astro";
-import { upcomingChampionships, championship } from "@/data/site";
+import ChampionshipDetails from "@/components/ChampionshipDetails.astro";
+import { upcomingChampionships, championship, isUpcoming } from "@/data/site";
 
 const now = new Date();
-const upcoming = upcomingChampionships.filter((e) => new Date(e.date) >= now);
+const upcoming = upcomingChampionships.filter((e) => isUpcoming(e.date));
 const next = upcoming[0];
 ---
 <Base
@@ -29,15 +30,29 @@ const next = upcoming[0];
         <div class="lg:col-span-5">
           <h2 class="text-3xl font-semibold sm:text-[2.2rem]">{next.name}</h2>
           <p class="mt-3 font-mono text-lg">{next.display}</p>
-          <p class="mt-4 max-w-[46ch] text-[0.95rem] leading-relaxed text-muted-foreground">
-            Sections, time controls and the venue are confirmed closer to the
-            date. Registering early helps us plan the sections.
-          </p>
+          {next.details ? (
+            <>
+              <p class="mt-4 text-[0.95rem] leading-relaxed">
+                Swiss round 1 at {next.details.roundTimes[0]}
+                {next.blitzTime && <> · Blitz at {next.blitzTime}</>}
+                <br />
+                <span class="text-muted-foreground">{next.details.venueName}, {next.details.address}</span>
+              </p>
+              <a href="#details" class="mt-4 inline-flex text-[0.92rem] font-medium text-primary hover:underline">
+                Full details, prizes and byes ↓
+              </a>
+            </>
+          ) : (
+            <p class="mt-4 max-w-[46ch] text-[0.95rem] leading-relaxed text-muted-foreground">
+              Sections, time controls and the venue are confirmed closer to the
+              date. Registering early helps us plan the sections.
+            </p>
+          )}
         </div>
         <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {[
-            { label: "Swiss main tournament", when: "Daytime", links: next.swiss },
-            { label: "Evening blitz", when: "Evening", links: next.blitz },
+            { label: "Swiss main tournament", when: next.details ? `From ${next.details.roundTimes[0]}` : "Daytime", links: next.swiss },
+            { label: "Evening blitz", when: next.blitzTime ? `From ${next.blitzTime}` : "Evening", links: next.blitz },
           ].map((part) => (
             <div class="rounded-sm bg-secondary p-5">
               <p class="label mb-1">{part.when}</p>
@@ -47,8 +62,7 @@ const next = upcoming[0];
                    class="inline-flex h-10 items-center justify-center rounded-sm bg-primary px-4 text-[0.88rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                   Register
                 </a>
-                <a href={part.links.entries} target="_blank" rel="noopener noreferrer"
-                   class="inline-flex h-10 items-center justify-center rounded-sm border border-input bg-card px-4 text-[0.88rem] font-medium transition-colors hover:bg-accent">
+                <a href={part.links.entries} class="inline-flex h-10 items-center justify-center rounded-sm border border-input bg-card px-4 text-[0.88rem] font-medium transition-colors hover:bg-accent">
                   Live entry list
                 </a>
               </div>
@@ -58,6 +72,8 @@ const next = upcoming[0];
       </div>
     </section>
   )}
+
+  {next?.details && <ChampionshipDetails event={next as any} />}
 
   <section aria-labelledby="schedule-heading" class="mx-auto max-w-6xl px-5 py-16">
     <h2 id="schedule-heading" class="label mb-2">Full schedule</h2>
@@ -94,8 +110,7 @@ const next = upcoming[0];
                      class="inline-flex h-9 items-center rounded-sm border border-input px-3 text-[0.85rem] font-medium transition-colors hover:bg-accent">
                     Register
                   </a>
-                  <a href={part.links.entries} target="_blank" rel="noopener noreferrer"
-                     class="inline-flex h-9 items-center rounded-sm border border-input px-3 text-[0.85rem] font-medium transition-colors hover:bg-accent">
+                  <a href={part.links.entries} class="inline-flex h-9 items-center rounded-sm border border-input px-3 text-[0.85rem] font-medium transition-colors hover:bg-accent">
                     Live entries
                   </a>
                 </div>

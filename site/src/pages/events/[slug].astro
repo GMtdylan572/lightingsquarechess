@@ -1,0 +1,558 @@
+---
+/**
+ * One live page per event: Entries, Pairings and Standings in tabs.
+ *
+ * Entries come from the Google Sheet. A copy is fetched at build time and
+ * baked into the page, then the browser asks /api/entries/<slug> for the
+ * current list. If that fails for any reason the baked copy stays on screen,
+ * so the page never goes blank or shows an error page as data.
+ *
+ * Pairings and standings come from public/live/<slug>.json, posted with
+ * `npm run post <slug>` from the repo root. Also baked in, and re-checked
+ * every 30 seconds while the page is open.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import liveEvents from "@/data/live-events.json";
+import { fetchEntries } from "@/lib/entries.mjs";
+
+export function getStaticPaths() {
+  return liveEvents.events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+type Part = { key: string; label: string; detail?: string; sheet: string };
+type Event = (typeof liveEvents.events)[number] & { parts: Part[]; venue?: string; time?: string; info?: string };
+const { event } = Astro.props as { event: Event };
+
+const parts = await Promise.all(
+  event.parts.map(async (p) => {
+    try {
+      return { key: p.key, entries: await fetchEntries(p.sheet) };
+    } catch (err) {
+      console.warn(`[events] ${event.slug}/${p.key}: ${(err as Error).message}`);
+      return { key: p.key, entries: null };
+    }
+  }),
+);
+
+let live: unknown = null;
+const livePath = path.join(process.cwd(), "public", "live", `${event.slug}.json`);
+if (fs.existsSync(livePath)) live = JSON.parse(fs.readFileSync(livePath, "utf8"));
+
+const payload = {
+  slug: event.slug,
+  date: event.date,
+  parts: event.parts.map(({ key, label, detail }) => ({ key, label, detail: detail ?? "" })),
+  entries: { fetchedAt: new Date().toISOString(), parts },
+  live,
+};
+// Safe inside <script>: no "</script>" can survive this.
+const payloadJson = JSON.stringify(payload).replace(/</g, "\\u003c");
+
+const lede = [event.time, event.venue].filter(Boolean).join(" · ");
+const kicker = event.display;
+---
+
+<Base
+  title={`${event.name}: entries, pairings and standings`}
+  description={`Live entry list, round-by-round pairings and standings for the ${event.name}, ${event.display}.`}
+>
+  <PageHeader
+    kicker={kicker}
+    title={event.name}
+    lede={lede || undefined}
+    crumbs={[{ href: "/", label: "Home" }, { href: "/tournaments", label: "Tournaments" }]}
+  >
+    {event.info && (
+      <a href={event.info} class="mt-6 inline-flex h-10 items-center rounded-sm border border-white/25 px-4 text-[0.88rem] font-medium text-white transition-colors hover:bg-white/10">
+        Full details: fees, prizes, byes
+      </a>
+    )}
+  </PageHeader>
+
+  <div data-event class="mx-auto max-w-6xl px-4 pb-20 sm:px-5">
+    <!-- Tabs and search stay in reach while scrolling a long list. -->
+    <div class="sticky top-16 z-20 -mx-4 border-b border-border bg-background/95 px-4 pt-4 backdrop-blur sm:-mx-5 sm:px-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div role="tablist" aria-label="Event information" class="flex gap-1">
+          {["entries", "pairings", "standings"].map((tab) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab}`}
+              aria-controls={`panel-${tab}`}
+              aria-selected="false"
+              data-tab={tab}
+              class="relative h-11 rounded-t-sm px-3 text-[0.95rem] font-medium capitalize text-muted-foreground transition-colors hover:text-foreground aria-selected:text-foreground aria-selected:after:absolute aria-selected:after:inset-x-2 aria-selected:after:-bottom-px aria-selected:after:h-0.5 aria-selected:after:bg-primary sm:px-4"
+            >
+              {tab}<span data-count={tab} class="ml-1.5 font-mono text-[0.72rem] text-muted-foreground"></span>
+            </button>
+          ))}
+        </div>
+        <label class="relative mb-2 block w-full sm:w-64">
+          <span class="sr-only">Find a player</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input
+            id="player-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Find a player"
+            class="h-10 w-full rounded-sm border border-input bg-card pl-9 pr-3 text-[0.95rem] placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
+          />
+        </label>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 text-[0.82rem] text-muted-foreground">
+      <p id="live-status" role="status" aria-live="polite">&nbsp;</p>
+      <button id="live-refresh" type="button" class="inline-flex h-8 items-center gap-1.5 rounded-sm border border-input px-3 font-medium text-foreground transition-colors hover:bg-accent disabled:opacity-50">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        Refresh
+      </button>
+    </div>
+
+    <p id="live-notice" hidden class="mt-4 rounded-sm border border-primary/30 bg-primary/5 px-4 py-3 text-[0.95rem] font-medium"></p>
+
+    <section id="panel-entries" role="tabpanel" aria-labelledby="tab-entries" class="pt-6" hidden></section>
+    <section id="panel-pairings" role="tabpanel" aria-labelledby="tab-pairings" class="pt-6" hidden></section>
+    <section id="panel-standings" role="tabpanel" aria-labelledby="tab-standings" class="pt-6" hidden></section>
+
+    <noscript>
+      <p class="mt-8 rounded-sm border border-border bg-card p-5">This page needs JavaScript to show the lists. Please enable it, or ask at the director's table.</p>
+    </noscript>
+  </div>
+
+  <script type="application/json" id="event-data" set:html={payloadJson}></script>
+
+  <script>
+    type Entry = { name: string; id: string; rating: number | null; section: string };
+    type PartData = { key: string; entries: Entry[] | null; error?: string };
+    type Game = { board: number | string; white: string; black: string; result?: string };
+    type Round = { part: string; round: number; section?: string; games: Game[]; byes?: string[] };
+    type Row = { place: number | string; name: string; score: number | string; rating?: number | null; tiebreaks?: string };
+    type Standing = { part: string; afterRound: number; section?: string; final?: boolean; rows: Row[] };
+    type Live = { updated?: string; notice?: string; rounds?: Round[]; standings?: Standing[] };
+    type Payload = {
+      slug: string;
+      date: string;
+      parts: { key: string; label: string; detail: string }[];
+      entries: { fetchedAt: string; parts: PartData[] };
+      live: Live | null;
+    };
+
+    const data: Payload = JSON.parse(document.getElementById("event-data")!.textContent!);
+    const TABS = ["entries", "pairings", "standings"] as const;
+    type Tab = (typeof TABS)[number];
+
+    const state = {
+      tab: "entries" as Tab,
+      part: { entries: data.parts[0].key, pairings: data.parts[0].key, standings: data.parts[0].key } as Record<Tab, string>,
+      round: {} as Record<string, number>,
+      query: "",
+      entriesLive: false,
+      entriesFailed: false,
+    };
+
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const search = $<HTMLInputElement>("#player-search");
+    const statusEl = $("#live-status");
+    const noticeEl = $("#live-notice");
+    const refreshBtn = $<HTMLButtonElement>("#live-refresh");
+
+    /* ------------------------------------------------------------ helpers */
+
+    function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", text?: string | number | null) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    const norm = (s: string) => s.toLocaleLowerCase().replace(/\s+/g, " ").trim();
+    const matches = (...names: (string | undefined)[]) =>
+      !state.query || names.some((n) => n && norm(n).includes(state.query));
+
+    /* Wrap the searched-for text in <mark> so a player spots their own name. */
+    function nameNode(name: string, cls = "") {
+      const span = el("span", cls);
+      const i = state.query ? norm(name).indexOf(state.query) : -1;
+      if (i < 0) { span.textContent = name; return span; }
+      span.append(name.slice(0, i), el("mark", "rounded-[2px] bg-yellow-200 px-0.5 text-black", name.slice(i, i + state.query.length)), name.slice(i + state.query.length));
+      return span;
+    }
+
+    const partLabel = (key: string) => data.parts.find((p) => p.key === key)?.label ?? key;
+    const time = (iso?: string) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "");
+
+    // Ratings for pairings come from the entry list when the post leaves them out.
+    function ratingOf(name: string): number | null {
+      const n = norm(name);
+      for (const p of data.entries.parts) for (const e of p.entries ?? []) if (norm(e.name) === n) return e.rating;
+      return null;
+    }
+
+    const sectionSort = (a: string, b: string) => {
+      // Strongest section first: "Open" / "800-1599" / "800+" before "U800" before unrated groups.
+      const score = (s: string) => {
+        const t = s.toLowerCase();
+        if (!s) return 0;
+        if (t.includes("open")) return -100000;
+        const nums = (t.match(/\d+/g) ?? []).map(Number);
+        const top = nums.length ? Math.max(...nums) : -1;
+        return t.startsWith("u") ? -top + 50000 : -top;
+      };
+      return score(a) - score(b) || a.localeCompare(b);
+    };
+
+    function groupBy<T>(items: T[], key: (t: T) => string) {
+      const m = new Map<string, T[]>();
+      for (const it of items) {
+        const k = key(it);
+        if (!m.has(k)) m.set(k, []);
+        m.get(k)!.push(it);
+      }
+      return [...m.entries()].sort(([a], [b]) => sectionSort(a, b));
+    }
+
+    function segmented(options: { value: string; label: string; count?: number }[], current: string, onPick: (v: string) => void, label: string) {
+      const wrap = el("div", "mb-6 inline-flex flex-wrap gap-1 rounded-sm bg-secondary p-1");
+      wrap.setAttribute("role", "group");
+      wrap.setAttribute("aria-label", label);
+      for (const o of options) {
+        const b = el("button", "h-9 rounded-[3px] px-3.5 text-[0.88rem] font-medium transition-colors aria-pressed:bg-card aria-pressed:shadow-sm text-muted-foreground aria-pressed:text-foreground hover:text-foreground");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(o.value === current));
+        b.append(o.label);
+        if (o.count !== undefined) b.append(el("span", "ml-1.5 font-mono text-[0.7rem] opacity-70", o.count));
+        b.addEventListener("click", () => onPick(o.value));
+        wrap.append(b);
+      }
+      return wrap;
+    }
+
+    function card(title: string, meta: string) {
+      const box = el("div", "mb-6 overflow-hidden rounded-md border border-border bg-card");
+      const head = el("div", "flex items-baseline justify-between gap-3 border-b border-border bg-secondary/60 px-4 py-3");
+      head.append(el("h3", "font-heading text-[1.15rem] font-semibold", title), el("span", "font-mono text-[0.75rem] text-muted-foreground", meta));
+      box.append(head);
+      return box;
+    }
+
+    function table(headers: { label: string; cls?: string }[]) {
+      const wrap = el("div", "overflow-x-auto");
+      const t = el("table", "w-full text-left text-[0.95rem]");
+      const tr = el("tr", "text-[0.72rem] uppercase tracking-wider text-muted-foreground");
+      for (const h of headers) tr.append(el("th", `px-4 py-2.5 font-medium ${h.cls ?? ""}`, h.label));
+      const thead = el("thead");
+      thead.append(tr);
+      const tbody = el("tbody");
+      t.append(thead, tbody);
+      wrap.append(t);
+      return { wrap, tbody };
+    }
+
+    function empty(panel: HTMLElement, title: string, body: string) {
+      const box = el("div", "rounded-md border border-dashed border-border px-6 py-12 text-center");
+      box.append(el("p", "font-heading text-xl font-semibold", title), el("p", "mx-auto mt-2 max-w-[48ch] text-muted-foreground", body));
+      panel.append(box);
+    }
+
+    /* ------------------------------------------------------------ entries */
+
+    function renderEntries(panel: HTMLElement) {
+      if (data.parts.length > 1) {
+        panel.append(segmented(
+          data.parts.map((p) => ({ value: p.key, label: p.label, count: data.entries.parts.find((x) => x.key === p.key)?.entries?.length ?? 0 })),
+          state.part.entries, (v) => { state.part.entries = v; render(); }, "Tournament",
+        ));
+      }
+      const part = data.entries.parts.find((p) => p.key === state.part.entries);
+      const list = part?.entries;
+      if (!list) {
+        empty(panel, "Entry list unavailable", "We could not load this list just now. Try Refresh in a minute.");
+        return;
+      }
+      if (list.length === 0) {
+        empty(panel, "No entries yet", "Be the first to register. Names appear here a minute or two after the form is submitted.");
+        return;
+      }
+
+      const sections = groupBy(list, (e) => e.section);
+      if (sections.length > 1) {
+        const chips = el("p", "mb-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9rem] text-muted-foreground");
+        chips.append(el("span", "font-medium text-foreground", `${list.length} players`));
+        for (const [s, es] of sections) chips.append(el("span", "", `${s || "No section"}: ${es.length}`));
+        panel.append(chips);
+      }
+
+      let shown = 0;
+      for (const [section, es] of sections) {
+        const sorted = [...es].sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || a.name.localeCompare(b.name));
+        const rows = sorted.map((e, i) => ({ e, n: i + 1 })).filter(({ e }) => matches(e.name));
+        if (rows.length === 0) continue;
+        shown += rows.length;
+        const box = card(section || `${partLabel(state.part.entries)} entries`, `${es.length} ${es.length === 1 ? "player" : "players"}`);
+        const { wrap, tbody } = table([
+          { label: "#", cls: "w-12" },
+          { label: "Name" },
+          { label: "Rating", cls: "text-right" },
+          { label: "US Chess ID", cls: "hidden text-right sm:table-cell" },
+        ]);
+        for (const { e, n } of rows) {
+          const tr = el("tr", "border-t border-border");
+          tr.append(el("td", "px-4 py-2.5 font-mono text-[0.8rem] text-muted-foreground", n));
+          const nameTd = el("td", "px-4 py-2.5 font-medium");
+          nameTd.append(nameNode(e.name));
+          tr.append(nameTd);
+          tr.append(el("td", "px-4 py-2.5 text-right font-mono text-[0.85rem]", e.rating ?? "Unr."));
+          const idTd = el("td", "hidden px-4 py-2.5 text-right font-mono text-[0.8rem] text-muted-foreground sm:table-cell");
+          if (e.id) {
+            const a = el("a", "underline-offset-2 hover:text-primary hover:underline", e.id);
+            a.href = `https://ratings.uschess.org/player/${e.id}`;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            idTd.append(a);
+          }
+          tr.append(idTd);
+          tbody.append(tr);
+        }
+        box.append(wrap);
+        panel.append(box);
+      }
+      if (shown === 0) empty(panel, "No player by that name", "Check the spelling, or try the other tournament.");
+      panel.append(el("p", "mt-2 text-[0.82rem] text-muted-foreground", "Sorted by rating within each section. Sections may still be adjusted by the directors before round 1."));
+    }
+
+    /* ----------------------------------------------------------- pairings */
+
+    const livePartsWith = (items: { part: string }[] | undefined) =>
+      data.parts.filter((p) => items?.some((i) => i.part === p.key));
+
+    function resultCell(result?: string) {
+      const r = (result ?? "").trim().replace("1/2", "½");
+      return r || "–";
+    }
+
+    function renderPairings(panel: HTMLElement) {
+      const rounds = data.live?.rounds ?? [];
+      const parts = livePartsWith(rounds);
+      if (parts.length === 0) {
+        empty(panel, "Pairings not posted yet", "Round 1 pairings go up here as soon as the directors finish them. This page checks for updates on its own.");
+        return;
+      }
+      if (!parts.some((p) => p.key === state.part.pairings)) state.part.pairings = parts[0].key;
+      if (parts.length > 1) panel.append(segmented(parts.map((p) => ({ value: p.key, label: p.label })), state.part.pairings, (v) => { state.part.pairings = v; render(); }, "Tournament"));
+
+      const mine = rounds.filter((r) => r.part === state.part.pairings);
+      const nums = [...new Set(mine.map((r) => r.round))].sort((a, b) => a - b);
+      const current = state.round[state.part.pairings] ?? nums[nums.length - 1];
+      if (nums.length > 1) {
+        panel.append(segmented(nums.map((n) => ({ value: String(n), label: `Round ${n}` })), String(current), (v) => { state.round[state.part.pairings] = Number(v); render(); }, "Round"));
+      } else {
+        panel.append(el("h2", "mb-5 font-heading text-2xl font-semibold", `Round ${current}`));
+      }
+
+      let shown = 0;
+      for (const [section, rs] of groupBy(mine.filter((r) => r.round === current), (r) => r.section ?? "")) {
+        const games = rs.flatMap((r) => r.games).filter((g) => matches(g.white, g.black));
+        const byes = rs.flatMap((r) => r.byes ?? []).filter((b) => matches(b));
+        if (games.length + byes.length === 0) continue;
+        shown += games.length + byes.length;
+        const box = card(section || partLabel(state.part.pairings), `Round ${current}`);
+        const { wrap, tbody } = table([
+          { label: "Bd", cls: "w-12" },
+          { label: "White" },
+          { label: "Result", cls: "w-20 text-center" },
+          { label: "Black" },
+        ]);
+        for (const g of games) {
+          const tr = el("tr", "border-t border-border align-top");
+          tr.append(el("td", "px-4 py-3 font-mono text-[0.85rem] font-bold", g.board));
+          for (const [i, name] of [g.white, g.black].entries()) {
+            const td = el("td", "px-4 py-3");
+            td.append(nameNode(name, "block font-medium"));
+            const r = ratingOf(name);
+            if (r !== null || /bye/i.test(name) === false) td.append(el("span", "font-mono text-[0.75rem] text-muted-foreground", r ?? "Unrated"));
+            tr.append(td);
+            if (i === 0) tr.append(el("td", "px-2 py-3 text-center font-mono text-[0.9rem] font-bold", resultCell(g.result)));
+          }
+          tbody.append(tr);
+        }
+        box.append(wrap);
+        if (byes.length) {
+          const p = el("p", "border-t border-border px-4 py-3 text-[0.9rem] text-muted-foreground");
+          p.append(el("span", "font-medium text-foreground", "Byes: "));
+          byes.forEach((b, i) => { if (i) p.append(", "); p.append(nameNode(b)); });
+          box.append(p);
+        }
+        panel.append(box);
+      }
+      if (shown === 0) empty(panel, "No player by that name", "Check the spelling, or pick another round.");
+      panel.append(el("p", "mt-2 text-[0.82rem] text-muted-foreground", "Please confirm your board at the venue. Pairings can change if a player withdraws."));
+    }
+
+    /* ---------------------------------------------------------- standings */
+
+    function renderStandings(panel: HTMLElement) {
+      const standings = data.live?.standings ?? [];
+      const parts = livePartsWith(standings);
+      if (parts.length === 0) {
+        empty(panel, "Standings not posted yet", "Standings go up here after each round is finished.");
+        return;
+      }
+      if (!parts.some((p) => p.key === state.part.standings)) state.part.standings = parts[0].key;
+      if (parts.length > 1) panel.append(segmented(parts.map((p) => ({ value: p.key, label: p.label })), state.part.standings, (v) => { state.part.standings = v; render(); }, "Tournament"));
+
+      let shown = 0;
+      for (const [section, ss] of groupBy(standings.filter((s) => s.part === state.part.standings), (s) => s.section ?? "")) {
+        const latest = ss.reduce((a, b) => (b.afterRound >= a.afterRound ? b : a));
+        const rows = latest.rows.filter((r) => matches(r.name));
+        if (rows.length === 0) continue;
+        shown += rows.length;
+        const box = card(section || partLabel(state.part.standings), latest.final ? "Final" : `After round ${latest.afterRound}`);
+        const hasTb = latest.rows.some((r) => r.tiebreaks);
+        const { wrap, tbody } = table([
+          { label: "Place", cls: "w-16" },
+          { label: "Name" },
+          { label: "Score", cls: "text-right" },
+          ...(hasTb ? [{ label: "Tiebreaks", cls: "hidden text-right sm:table-cell" }] : []),
+        ]);
+        for (const r of rows) {
+          const top = latest.final && Number(r.place) <= 3;
+          const tr = el("tr", `border-t border-border ${top ? "bg-primary/5" : ""}`);
+          tr.append(el("td", `px-4 py-2.5 font-mono text-[0.85rem] ${top ? "font-bold text-primary" : "text-muted-foreground"}`, r.place));
+          const td = el("td", "px-4 py-2.5");
+          td.append(nameNode(r.name, "font-medium"));
+          const rating = r.rating ?? ratingOf(r.name);
+          if (rating !== null) td.append(el("span", "ml-2 font-mono text-[0.75rem] text-muted-foreground", rating));
+          tr.append(td);
+          tr.append(el("td", "px-4 py-2.5 text-right font-mono font-bold", String(r.score).replace(".5", "½").replace(/^0½/, "½")));
+          if (hasTb) tr.append(el("td", "hidden px-4 py-2.5 text-right font-mono text-[0.78rem] text-muted-foreground sm:table-cell", r.tiebreaks ?? ""));
+          tbody.append(tr);
+        }
+        box.append(wrap);
+        panel.append(box);
+      }
+      if (shown === 0) empty(panel, "No player by that name", "Check the spelling.");
+    }
+
+    /* ------------------------------------------------------------- render */
+
+    function render() {
+      for (const tab of TABS) {
+        const btn = $(`#tab-${tab}`);
+        const panel = $(`#panel-${tab}`);
+        btn.setAttribute("aria-selected", String(tab === state.tab));
+        btn.tabIndex = tab === state.tab ? 0 : -1;
+        panel.hidden = tab !== state.tab;
+      }
+      const total = data.entries.parts.reduce((n, p) => n + (p.entries?.length ?? 0), 0);
+      $('[data-count="entries"]').textContent = total ? String(total) : "";
+      $('[data-count="pairings"]').textContent = data.live?.rounds?.length ? "●" : "";
+      ($('[data-count="pairings"]') as HTMLElement).classList.toggle("text-primary", !!data.live?.rounds?.length);
+
+      const panel = $(`#panel-${state.tab}`);
+      panel.replaceChildren();
+      if (state.tab === "entries") renderEntries(panel);
+      if (state.tab === "pairings") renderPairings(panel);
+      if (state.tab === "standings") renderStandings(panel);
+
+      noticeEl.hidden = !data.live?.notice;
+      noticeEl.textContent = data.live?.notice ?? "";
+
+      const bits: string[] = [];
+      if (state.tab === "entries") {
+        bits.push(state.entriesFailed ? `Showing the list as of ${time(data.entries.fetchedAt)}` : `Entry list updated ${time(data.entries.fetchedAt)}`);
+      } else if (data.live?.updated) {
+        bits.push(`Posted ${time(data.live.updated)}`);
+      }
+      bits.push("updates on its own");
+      statusEl.textContent = bits.join(" · ");
+    }
+
+    function setTab(tab: Tab, push = true) {
+      state.tab = tab;
+      if (push) history.replaceState(null, "", `#${tab}`);
+      render();
+    }
+
+    /* ------------------------------------------------------------ loading */
+
+    async function getJson<T>(url: string): Promise<T> {
+      const res = await fetch(url, { cache: "no-store", headers: { accept: "application/json" } });
+      // Only ever trust a JSON response. An HTML error page is treated as a failure.
+      if (!(res.headers.get("content-type") ?? "").includes("json")) throw new Error(`Not JSON (${res.status})`);
+      const body = await res.json();
+      if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status}`);
+      return body as T;
+    }
+
+    async function loadEntries() {
+      try {
+        const body = await getJson<{ ok: boolean; fetchedAt: string; parts: PartData[] }>(`/api/entries/${data.slug}`);
+        if (!body.ok) throw new Error("not ok");
+        // Keep the baked list for any single sheet that failed this time.
+        const parts = body.parts.map((p) => (p.entries ? p : data.entries.parts.find((o) => o.key === p.key) ?? p));
+        data.entries = { fetchedAt: body.fetchedAt, parts };
+        state.entriesFailed = false;
+      } catch {
+        state.entriesFailed = true;
+      }
+    }
+
+    async function loadLive() {
+      try {
+        const res = await fetch(`/live/${data.slug}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.status === 404) return; // nothing posted yet
+        if (!(res.headers.get("content-type") ?? "").includes("json")) return;
+        const body = (await res.json()) as Live;
+        const hadRounds = data.live?.rounds?.length ?? 0;
+        data.live = body;
+        // When the first pairings appear, jump to them unless the reader chose a tab.
+        if (!hadRounds && body.rounds?.length && !location.hash && state.tab === "entries") state.tab = "pairings";
+      } catch {
+        /* keep what is on screen */
+      }
+    }
+
+    let busy = false;
+    async function refresh() {
+      if (busy) return;
+      busy = true;
+      refreshBtn.disabled = true;
+      await Promise.all([loadEntries(), loadLive()]);
+      render();
+      busy = false;
+      refreshBtn.disabled = false;
+    }
+
+    /* ------------------------------------------------------------- wiring */
+
+    // "#pairings", or "#entries-blitz" to open a tab on one tournament.
+    const fromHash = () => {
+      const [h, part] = location.hash.slice(1).split("-") as [Tab, string?];
+      if (!TABS.includes(h)) return null;
+      if (part && data.parts.some((p) => p.key === part)) state.part[h] = part;
+      return h;
+    };
+    state.tab = fromHash() ?? (data.live?.rounds?.length ? "pairings" : "entries");
+
+    for (const tab of TABS) $(`#tab-${tab}`).addEventListener("click", () => setTab(tab));
+    $('[role="tablist"]').addEventListener("keydown", (e) => {
+      const i = TABS.indexOf(state.tab);
+      const next = e.key === "ArrowRight" ? TABS[(i + 1) % 3] : e.key === "ArrowLeft" ? TABS[(i + 2) % 3] : null;
+      if (next) { setTab(next); $(`#tab-${next}`).focus(); }
+    });
+    window.addEventListener("hashchange", () => { const t = fromHash(); if (t) setTab(t, false); });
+    search.addEventListener("input", () => { state.query = norm(search.value); render(); });
+    refreshBtn.addEventListener("click", refresh);
+
+    render();
+    refresh();
+    // Pairings every 30 s; the entry API is edge-cached for 60 s so this is cheap.
+    window.setInterval(() => { if (!document.hidden) refresh(); }, 30_000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  </script>
+</Base>

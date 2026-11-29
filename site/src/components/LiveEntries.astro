@@ -1,0 +1,180 @@
+---
+/**
+ * The live entry list for one event, embedded on its info page.
+ *
+ * Same source as /events/<slug>: a snapshot of the Google Sheet is baked in
+ * at build time, then the browser asks /api/entries/<slug> for the current
+ * list and refreshes it every minute while the page is open. If the API is
+ * unreachable the baked list stays on screen.
+ */
+import liveEvents from "@/data/live-events.json";
+import { fetchEntries } from "@/lib/entries.mjs";
+
+interface Props {
+  slug: string;
+  /** Section names in display order; anything else is listed after them. */
+  sectionOrder?: string[];
+  title?: string;
+}
+
+const { slug, sectionOrder = [], title = "Who's playing" } = Astro.props;
+const event = liveEvents.events.find((e) => e.slug === slug);
+if (!event) throw new Error(`LiveEntries: no event "${slug}" in live-events.json`);
+
+const parts = await Promise.all(
+  event.parts.map(async (p) => {
+    try {
+      return { key: p.key, entries: await fetchEntries(p.sheet) };
+    } catch (err) {
+      console.warn(`[LiveEntries] ${slug}/${p.key}: ${(err as Error).message}`);
+      return { key: p.key, entries: null };
+    }
+  }),
+);
+const payload = { slug, sectionOrder, fetchedAt: new Date().toISOString(), parts };
+const payloadJson = JSON.stringify(payload).replace(/</g, "\\u003c");
+---
+
+<section data-live-entries class="mx-auto max-w-6xl px-5 py-16" aria-labelledby={`entries-${slug}`}>
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="label mb-2 flex items-center gap-2 text-primary">
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-primary"></span>
+        </span>
+        Live entries
+      </p>
+      <h2 id={`entries-${slug}`} class="text-3xl font-semibold">
+        {title} <span data-le-count class="font-mono text-[0.7em] text-muted-foreground"></span>
+      </h2>
+      <p data-le-status role="status" aria-live="polite" class="mt-1 text-[0.85rem] text-muted-foreground">&nbsp;</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <label class="relative block w-full sm:w-60">
+        <span class="sr-only">Find a player</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input data-le-search type="search" autocomplete="off" placeholder="Find a player"
+          class="h-10 w-full rounded-sm border border-input bg-card pl-9 pr-3 text-[0.95rem] placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring" />
+      </label>
+      <a href={`/events/${slug}`} class="inline-flex h-10 items-center rounded-sm border border-input px-4 text-[0.9rem] font-medium transition-colors hover:bg-accent">
+        Pairings &amp; standings
+      </a>
+    </div>
+  </div>
+
+  <div data-le-list class="grid items-start gap-4 md:grid-cols-2"></div>
+
+  <script type="application/json" data-le-data set:html={payloadJson}></script>
+</section>
+
+<script>
+  type Entry = { name: string; id: string; rating: number | null; section: string };
+  type Part = { key: string; entries: Entry[] | null };
+  type Payload = { slug: string; sectionOrder: string[]; fetchedAt: string; parts: Part[] };
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", text?: string | number | null) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-live-entries]")) {
+    const data: Payload = JSON.parse(root.querySelector("[data-le-data]")!.textContent!);
+    const list = root.querySelector<HTMLElement>("[data-le-list]")!;
+    const countEl = root.querySelector<HTMLElement>("[data-le-count]")!;
+    const statusEl = root.querySelector<HTMLElement>("[data-le-status]")!;
+    const search = root.querySelector<HTMLInputElement>("[data-le-search]")!;
+    let live = false;
+    let query = "";
+
+    const order = (s: string) => {
+      // The form's choice is "First Move (unrated)"; the site calls it "First Move".
+      const i = data.sectionOrder.findIndex((o) => s.toLowerCase().startsWith(o.toLowerCase()));
+      return i < 0 ? data.sectionOrder.length : i;
+    };
+
+    function render() {
+      const all = data.parts.flatMap((p) => p.entries ?? []);
+      const failed = data.parts.every((p) => !p.entries);
+      countEl.textContent = failed ? "" : `(${all.length})`;
+      const at = new Date(data.fetchedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      statusEl.textContent = failed
+        ? "The entry list could not be loaded just now."
+        : `${live ? "Updated" : "Last saved"} ${at}. New sign-ups appear within a few minutes.`;
+
+      const groups = new Map<string, Entry[]>();
+      for (const e of all) {
+        const key = e.section || "Section to be assigned";
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key)!.push(e);
+      }
+      const q = query.toLowerCase().trim();
+      list.replaceChildren();
+
+      if (!failed && all.length === 0) {
+        list.append(el("p", "rounded-md border border-dashed border-border bg-card p-6 text-muted-foreground md:col-span-2",
+          "No entries yet. Be the first to sign up!"));
+        return;
+      }
+
+      const cards: HTMLElement[] = [];
+      [...groups.entries()]
+        .sort(([a], [b]) => order(a) - order(b) || a.localeCompare(b))
+        .forEach(([section, entries]) => {
+          entries.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || a.name.localeCompare(b.name));
+          const shown = q ? entries.filter((e) => e.name.toLowerCase().includes(q)) : entries;
+          if (q && shown.length === 0) return;
+          const card = el("article", "overflow-hidden rounded-md border border-border bg-card");
+          const head = el("header", "flex items-baseline justify-between border-b border-border bg-secondary px-4 py-3");
+          head.append(el("h3", "font-semibold", section), el("span", "font-mono text-[0.8rem] text-muted-foreground", `${entries.length} ${entries.length === 1 ? "player" : "players"}`));
+          const ol = el("ol", "divide-y divide-border");
+          shown.forEach((e, i) => {
+            const li = el("li", "flex items-baseline gap-3 px-4 py-2 text-[0.92rem]");
+            li.append(
+              el("span", "w-6 shrink-0 text-right font-mono text-[0.75rem] text-muted-foreground", q ? "" : i + 1),
+              el("span", "min-w-0 flex-1 truncate", e.name),
+              el("span", "font-mono text-[0.85rem] text-muted-foreground", e.rating ?? "Unr."),
+            );
+            ol.append(li);
+          });
+          card.append(head, ol);
+          cards.push(card);
+        });
+
+      /* Two columns: the strongest section on the left, the others stacked
+         on the right (U800, then First Move under it). */
+      if (cards.length <= 1) list.append(...cards);
+      else {
+        const left = el("div", "flex flex-col gap-4");
+        const right = el("div", "flex flex-col gap-4");
+        left.append(cards[0]);
+        right.append(...cards.slice(1));
+        list.append(left, right);
+      }
+
+      if (q && !list.children.length) list.append(el("p", "text-muted-foreground", `No player matches "${query}".`));
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch(`/api/entries/${data.slug}`, { cache: "no-store" });
+        if (!(res.headers.get("content-type") ?? "").includes("json")) throw new Error("not json");
+        const body = (await res.json()) as { ok: boolean; fetchedAt: string; parts: Part[] };
+        if (!body.ok) throw new Error("not ok");
+        data.parts = body.parts.map((p) => (p.entries ? p : data.parts.find((o) => o.key === p.key) ?? p));
+        data.fetchedAt = body.fetchedAt;
+        live = true;
+      } catch {
+        /* keep the list already on screen */
+      }
+      render();
+    }
+
+    search.addEventListener("input", () => { query = search.value; render(); });
+    render();
+    refresh();
+    setInterval(() => { if (!document.hidden) refresh(); }, 60_000);
+  }
+</script>
