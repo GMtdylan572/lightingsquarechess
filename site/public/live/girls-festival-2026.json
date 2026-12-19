@@ -1,5 +1,5 @@
 {
-  "notice": "Round 2 pairings are up for all three sections. Please confirm your board at the venue.",
+  "notice": "U800 round 3 pairings are up. First Move round 2 results and standings are posted.",
   "rounds": [
     {
       "part": "festival",
@@ -143,19 +143,19 @@
           "board": 19,
           "white": "Priyashi Das",
           "black": "Molly Wu",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 20,
           "white": "Leanna Tong",
           "black": "Yi Pak",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 21,
           "white": "Luly Lee",
           "black": "Aria Zhang",
-          "result": ""
+          "result": "1/2-1/2"
         }
       ]
     },
@@ -263,9 +263,64 @@
       "byes": [
         "Evelyn Peng Zhao (full-point bye)"
       ]
+    },
+    {
+      "part": "festival",
+      "round": 3,
+      "section": "U800",
+      "games": [
+        {
+          "board": 9,
+          "white": "Shriya Praveen",
+          "black": "Aria Ponde",
+          "result": ""
+        },
+        {
+          "board": 10,
+          "white": "Keerthana Sreeram",
+          "black": "Medhya Karnati",
+          "result": ""
+        },
+        {
+          "board": 11,
+          "white": "Enyi Lin",
+          "black": "Jhih Fei Wang",
+          "result": ""
+        },
+        {
+          "board": 12,
+          "white": "Sanvika Mukherjee",
+          "black": "Hansini Sattu",
+          "result": ""
+        },
+        {
+          "board": 13,
+          "white": "Emery Liu",
+          "black": "Ariana Metz",
+          "result": ""
+        },
+        {
+          "board": 14,
+          "white": "Jiamo Huang",
+          "black": "Sumanasvi Rosanna",
+          "result": ""
+        },
+        {
+          "board": 15,
+          "white": "Anika A Nayak",
+          "black": "Chloe Zhang",
+          "result": ""
+        },
+        {
+          "board": 16,
+          "white": "Trisha Hareesh",
+          "black": "Yuxin Zheng",
+          "result": ""
+        }
+      ]
     }
   ],
-  "updated": "2026-12-19T19:39:41.781Z",
+  "updated": "2026-12-19T20:45:19.105Z",
   "standings": [
     {
       "part": "festival",
@@ -497,6 +552,44 @@
         {
           "place": "",
           "name": "Trisha Hareesh",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "part": "festival",
+      "afterRound": 2,
+      "section": "First Move (Non-rated)",
+      "final": false,
+      "rows": [
+        {
+          "place": "1-2",
+          "name": "Priyashi Das",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Yi Pak",
+          "score": 2
+        },
+        {
+          "place": "3",
+          "name": "Molly Wu",
+          "score": 1
+        },
+        {
+          "place": "4-5",
+          "name": "Aria Zhang",
+          "score": 0.5
+        },
+        {
+          "place": "",
+          "name": "Luly Lee",
+          "score": 0.5
+        },
+        {
+          "place": "6",
+          "name": "Leanna Tong",
           "score": 0
         }
       ]
