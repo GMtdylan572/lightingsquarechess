@@ -122,6 +122,26 @@ export type Upcoming = {
    official US Chess announcement for that event. Both open in a new tab.
    Remove a date once it has been played; add its crosstable to pastQuads. */
 export const upcomingQuads: Upcoming[] = [
+  {
+    date: "2027-01-31", display: "January 31, 2027", name: "January Quads",
+    venue: venues.deAnza, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/1wCwUuzCa8zEjI37Fny_yyzf0SajTfWUnvydggHJWEaI/viewform",
+  },
+  {
+    date: "2027-02-28", display: "February 28, 2027", name: "February Quads",
+    venue: venues.deAnza, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/1qhEIOqUMrJOHDHz0fDVKzwkKVo2D4oW8KnXw-FgVO-I/viewform",
+  },
+  {
+    date: "2027-04-25", display: "April 25, 2027", name: "April Quads",
+    venue: venues.deAnza, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/16lAl6QvGCXIbmoEW11j5EsxSOlDFjaVsBWPLecKa3FE/viewform",
+  },
+  {
+    date: "2027-05-30", display: "May 30, 2027", name: "May Quads",
+    venue: venues.deAnza, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/1mgCxi4sAQREgmm2LMXuIjZbfzhUbqhn5jg5pMwAMOtE/viewform",
+  },
 ];
 
 /* The All Girls Winter Chess Festival. Facts are from the final flyer (November 2026); the
