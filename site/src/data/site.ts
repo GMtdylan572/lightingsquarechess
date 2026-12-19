@@ -44,6 +44,10 @@ export const venues = {
     name: "Cupertino Library",
     address: "10800 Torre Ave, Cupertino, CA 95014",
   },
+  grEdu: {
+    name: "GR EDU Learning Center",
+    address: "10105 S De Anza Blvd, Cupertino, CA 95014",
+  },
   newConcept: {
     name: "New Concept Academy",
     address: "7335 Bollinger Rd, Unit A, Cupertino, CA 95014",
@@ -118,29 +122,34 @@ export type Upcoming = {
   tla?: string;
 };
 
-/* Registration form and live entry sheet for each date, taken from the
-   official US Chess announcement for that event. Both open in a new tab.
+/* Registration form and live entry list for each date. From 2027 the quads
+   move to GR EDU Learning Center (9:30 AM to 1 PM, $20), per the forms.
+   The entry lists come from the event registry sheet.
    Remove a date once it has been played; add its crosstable to pastQuads. */
 export const upcomingQuads: Upcoming[] = [
   {
     date: "2027-01-31", display: "January 31, 2027", name: "January Quads",
-    venue: venues.deAnza, format: "G/25 d5",
-    register: "https://docs.google.com/forms/d/1wCwUuzCa8zEjI37Fny_yyzf0SajTfWUnvydggHJWEaI/viewform",
+    venue: venues.grEdu, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/e/1FAIpQLSdFyUEbMCM2_qVaX-jKMUhie0nVwhiyZQO5Cq-5G_ZTGd1udg/viewform",
+    entries: "/events/january-quads-2027",
   },
   {
     date: "2027-02-28", display: "February 28, 2027", name: "February Quads",
-    venue: venues.deAnza, format: "G/25 d5",
-    register: "https://docs.google.com/forms/d/1qhEIOqUMrJOHDHz0fDVKzwkKVo2D4oW8KnXw-FgVO-I/viewform",
+    venue: venues.grEdu, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/e/1FAIpQLSeb0BuA54Snt7nYNPNb4Jnsq5udEOT2N0vlKvFMqVd3jsS3SA/viewform",
+    entries: "/events/february-quads-2027",
   },
   {
     date: "2027-04-25", display: "April 25, 2027", name: "April Quads",
-    venue: venues.deAnza, format: "G/25 d5",
-    register: "https://docs.google.com/forms/d/16lAl6QvGCXIbmoEW11j5EsxSOlDFjaVsBWPLecKa3FE/viewform",
+    venue: venues.grEdu, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/e/1FAIpQLSc0CxahZCTv3CF9l-p8dd5DtZojUWbmqoXFftDrd0-7Y7eTAQ/viewform",
+    entries: "/events/april-quads-2027",
   },
   {
     date: "2027-05-30", display: "May 30, 2027", name: "May Quads",
-    venue: venues.deAnza, format: "G/25 d5",
-    register: "https://docs.google.com/forms/d/1mgCxi4sAQREgmm2LMXuIjZbfzhUbqhn5jg5pMwAMOtE/viewform",
+    venue: venues.grEdu, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/e/1FAIpQLScYbHj5OCEjHqZR9_MEDB9QN0f9_rh9JPnpLxjkXJsGuHLDsg/viewform",
+    entries: "/events/may-quads-2027",
   },
 ];
 

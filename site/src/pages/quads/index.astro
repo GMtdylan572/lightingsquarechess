@@ -11,7 +11,7 @@ const later = upcomingQuads.slice(1);
 ---
 <Base
   title="Monthly Quads"
-  description="Over-the-board USCF-rated quad tournaments, G/25 d5, for elementary and middle school players at the De Anza Learning Center, serving San Francisco and the Bay Area."
+  description="Over-the-board USCF-rated quad tournaments, G/25 d5, for elementary and middle school players at the GR EDU Learning Center in Cupertino, serving San Francisco and the Bay Area."
 >
   <PageHeader
     kicker="Monthly, USCF-rated"
@@ -99,8 +99,8 @@ const later = upcomingQuads.slice(1);
              class="aspect-[4/3] w-full rounded-md border border-border object-cover" />
         <div class="mt-4 rounded-md border border-border bg-card p-5">
           <p class="label mb-2">Venue</p>
-          <p class="font-medium">{venues.deAnza.name}</p>
-          <p class="text-[0.88rem] text-muted-foreground">{venues.deAnza.address}</p>
+          <p class="font-medium">{(next?.venue ?? venues.deAnza).name}</p>
+          <p class="text-[0.88rem] text-muted-foreground">{(next?.venue ?? venues.deAnza).address}</p>
         </div>
       </div>
     </div>
