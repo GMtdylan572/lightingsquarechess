@@ -140,6 +140,11 @@ export const upcomingQuads: Upcoming[] = [
     entries: "/events/february-quads-2027",
   },
   {
+    date: "2027-03-28", display: "March 28, 2027", name: "March Quads",
+    venue: venues.grEdu, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/1AcZi5c0J_QxDxUnyhS5oRi2uaTXqL4lBrYsJ8Yl4LpY/viewform",
+  },
+  {
     date: "2027-04-25", display: "April 25, 2027", name: "April Quads",
     venue: venues.grEdu, format: "G/25 d5",
     register: "https://docs.google.com/forms/d/e/1FAIpQLSc0CxahZCTv3CF9l-p8dd5DtZojUWbmqoXFftDrd0-7Y7eTAQ/viewform",
@@ -150,6 +155,16 @@ export const upcomingQuads: Upcoming[] = [
     venue: venues.grEdu, format: "G/25 d5",
     register: "https://docs.google.com/forms/d/e/1FAIpQLScYbHj5OCEjHqZR9_MEDB9QN0f9_rh9JPnpLxjkXJsGuHLDsg/viewform",
     entries: "/events/may-quads-2027",
+  },
+  {
+    date: "2027-06-24", display: "June 24, 2027", name: "June Quads",
+    venue: venues.grEdu, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/e/1FAIpQLSfq6OPI9h2UgzwxOasjBaF84VjfBXvGM1EK06IdtTk_9wi-ow/viewform",
+  },
+  {
+    date: "2027-07-25", display: "July 25, 2027", name: "July Quads",
+    venue: venues.grEdu, format: "G/25 d5",
+    register: "https://docs.google.com/forms/d/e/1FAIpQLSfvPQ_RlnNMQ6ex1ER0QH1QPy13h8AvuQgHO5AgRlhRVgfpYA/viewform",
   },
 ];
 
@@ -1009,13 +1024,11 @@ export function isUpcoming(isoDate: string, now = new Date()) {
 }
 
 /* The soonest event that is still taking entries, for the register button
-   in the header and menu. Quads first if one is scheduled, then the
-   championship, then the girls festival. */
+   in the header and menu: the next quad or championship. */
 export function nextRegistration() {
   const options = [
     ...upcomingQuads.map((q) => ({ date: q.date, label: `Register for ${q.name}`, button: "Register for a quad", href: q.register })),
     ...upcomingChampionships.map((c) => ({ date: c.date, label: `Register for the ${c.name}`, button: "Register: Championship", href: c.swiss.register })),
-    { date: girlsFestival.date, label: `Register for the ${girlsFestival.name}`, button: "Register: Girls Festival", href: girlsFestival.register },
   ];
   return options
     .filter((o) => o.href && isUpcoming(o.date))
