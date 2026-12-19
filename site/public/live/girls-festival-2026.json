@@ -1,5 +1,5 @@
 {
-  "notice": "Round 3 pairings are up for all three sections. Please confirm your board at the venue.",
+  "notice": "Round 4 pairings are up for all three sections. Please confirm your board at the venue.",
   "rounds": [
     {
       "part": "festival",
@@ -389,9 +389,132 @@
           "result": ""
         }
       ]
+    },
+    {
+      "part": "festival",
+      "round": 4,
+      "section": "800+",
+      "games": [
+        {
+          "board": 1,
+          "white": "Andrea Rao",
+          "black": "Vilomi Tapan Mehta",
+          "result": ""
+        },
+        {
+          "board": 2,
+          "white": "Emma Wei",
+          "black": "Sia Kurkure",
+          "result": ""
+        },
+        {
+          "board": 3,
+          "white": "Jaiyanti Reddy",
+          "black": "Collina Ke",
+          "result": ""
+        },
+        {
+          "board": 4,
+          "white": "Senja Sairamkumar",
+          "black": "Anika Aravind",
+          "result": ""
+        },
+        {
+          "board": 5,
+          "white": "Anika Kalidindi",
+          "black": "Celina Liang",
+          "result": ""
+        },
+        {
+          "board": 6,
+          "white": "Nihira Tagarathi",
+          "black": "Evelyn Peng Zhao",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Jhih Ai Wang (full-point bye)"
+      ]
+    },
+    {
+      "part": "festival",
+      "round": 4,
+      "section": "U800",
+      "games": [
+        {
+          "board": 9,
+          "white": "Shriya Praveen",
+          "black": "Keerthana Sreeram",
+          "result": ""
+        },
+        {
+          "board": 10,
+          "white": "Medhya Karnati",
+          "black": "Aria Ponde",
+          "result": ""
+        },
+        {
+          "board": 11,
+          "white": "Hansini Sattu",
+          "black": "Jiamo Huang",
+          "result": ""
+        },
+        {
+          "board": 12,
+          "white": "Emery Liu",
+          "black": "Enyi Lin",
+          "result": ""
+        },
+        {
+          "board": 13,
+          "white": "Jhih Fei Wang",
+          "black": "Anika A Nayak",
+          "result": ""
+        },
+        {
+          "board": 14,
+          "white": "Sumanasvi Rosanna",
+          "black": "Sanvika Mukherjee",
+          "result": ""
+        },
+        {
+          "board": 15,
+          "white": "Ariana Metz",
+          "black": "Yuxin Zheng",
+          "result": ""
+        },
+        {
+          "board": 16,
+          "white": "Chloe Zhang",
+          "black": "Trisha Hareesh",
+          "result": ""
+        }
+      ]
+    },
+    {
+      "part": "festival",
+      "round": 4,
+      "section": "First Move (Non-rated)",
+      "games": [
+        {
+          "board": 19,
+          "white": "Molly Wu",
+          "black": "Yi Pak",
+          "result": ""
+        },
+        {
+          "board": 20,
+          "white": "Priyashi Das",
+          "black": "Leanna Tong",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Aria Zhang (full-point bye)"
+      ]
     }
   ],
-  "updated": "2026-12-19T20:59:02.955Z",
+  "updated": "2026-12-19T22:43:39.099Z",
   "standings": [
     {
       "part": "festival",
