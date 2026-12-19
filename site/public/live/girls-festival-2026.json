@@ -1,5 +1,5 @@
 {
-  "notice": "Round 3 pairings are up for 800+ and U800. Please confirm your board at the venue.",
+  "notice": "Round 3 pairings are up for all three sections. Please confirm your board at the venue.",
   "rounds": [
     {
       "part": "festival",
@@ -364,9 +364,34 @@
       "byes": [
         "Celina Liang (full-point bye)"
       ]
+    },
+    {
+      "part": "festival",
+      "round": 3,
+      "section": "First Move (Non-rated)",
+      "games": [
+        {
+          "board": 19,
+          "white": "Yi Pak",
+          "black": "Priyashi Das",
+          "result": ""
+        },
+        {
+          "board": 20,
+          "white": "Molly Wu",
+          "black": "Luly Lee",
+          "result": ""
+        },
+        {
+          "board": 21,
+          "white": "Aria Zhang",
+          "black": "Leanna Tong",
+          "result": ""
+        }
+      ]
     }
   ],
-  "updated": "2026-12-19T20:53:57.371Z",
+  "updated": "2026-12-19T20:59:02.955Z",
   "standings": [
     {
       "part": "festival",
