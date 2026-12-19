@@ -1,5 +1,7 @@
 {
   "_comment": "Events with an on-site live page at /events/<slug>. Each part is one Google Sheet entry list (shared as 'anyone with the link can view'). The Worker reads only the sheets listed here, so this file is also its allowlist. Pairings and standings go in site/public/live/<slug>.json (see scripts/post-live.mjs).",
+  "_registry": "The events Google Sheet kept by scripts/google-apps-script/entries-sync.gs. Any event listed there gets a live page at /events/<slug> without a site change; the Worker reads only the entry lists that sheet links to.",
+  "registry": "151fnYcL-XA9gAT2GpIJ_Sj0c_VUIBhRNtVOObAhy80A",
   "events": [
     {
       "slug": "fall-championship-2026",
@@ -39,7 +41,11 @@
           "detail": "5-round Swiss, G/30 d5",
           "sheet": "1iDYYQIkG4VdFy6b_uqasb6qZ-jdoEmYAvcZoxJwbTtM"
         }
-      ]
+      ],
+      "withdrawn": [
+        "30839420"
+      ],
+      "_withdrawn": "Players who withdrew, by US Chess ID (or name if they have none). Hidden on the website even if their row is still in the sheet. 30839420 = Saanvi Bala."
     },
     {
       "slug": "winter-championship-2027",
@@ -53,12 +59,6 @@
           "label": "Swiss",
           "detail": "Rated Swiss",
           "sheet": "1ouDmjKGEsVkApqPX2SpUIwg86sP_IT-KWztYgyaM0lU"
-        },
-        {
-          "key": "blitz",
-          "label": "Blitz",
-          "detail": "Evening blitz",
-          "sheet": "1VQzkEr_oWH-rwjPwCG2048WnTnqhaQCN2AAAW3-AqDY"
         }
       ]
     },

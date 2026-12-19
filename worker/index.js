@@ -1,6 +1,7 @@
 /*
- * The site is static. This Worker only answers /api/* (see run_worker_first
- * in wrangler.jsonc); every other request is served straight from site/dist.
+ * The site is static. This Worker answers /api/*, /video/* and /events/*
+ * (see run_worker_first in wrangler.jsonc); everything else is served
+ * straight from site/dist.
  *
  * POST /api/signup  stores an email for event announcements in D1.
  * GET  /api/entries/<slug>  the live entry lists for one event, read from
@@ -10,7 +11,7 @@
  * JavaScript (redirects to /subscribed).
  */
 
-import { fetchEntries } from "../site/src/lib/entries.mjs";
+import { fetchEntries, readCsv, sheetCsvUrl } from "../site/src/lib/entries.mjs";
 import liveEvents from "../site/src/data/live-events.json";
 
 const ROLES = new Set(["parent", "player", "coach", "school", "other"]);
@@ -33,9 +34,82 @@ export default {
     }
 
     if (url.pathname.startsWith("/api/")) return json({ ok: false, error: "Not found." }, 404);
+    if (url.pathname.startsWith("/video/")) return video(request, env);
+    if (url.pathname.startsWith("/events/")) return eventPage(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };
+
+/**
+ * Static assets answer every request with the whole file. Safari (iPhone,
+ * iPad, Mac) will not play an MP4 unless the server can send just the part
+ * it asks for ("Range: bytes=..."), so videos come through here and are
+ * streamed out in the requested slice, without loading the file into memory.
+ */
+async function video(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
+  const asset = await env.ASSETS.fetch(new Request(request.url, { method: "GET", headers: { accept: "*/*" } }));
+  const headers = new Headers(asset.headers);
+  headers.set("accept-ranges", "bytes");
+  headers.set("cache-control", "public, max-age=86400");
+  const range = request.headers.get("range");
+  const m = range && range.match(/^bytes=(\d*)-(\d*)$/);
+  if (!asset.ok || !m) {
+    return new Response(request.method === "HEAD" ? null : asset.body, { status: asset.status, headers });
+  }
+
+  // The asset store does not always say how big the file is. Without the
+  // size a range cannot be answered, so read the file once to measure it.
+  let body = asset.body;
+  let size = Number(asset.headers.get("content-length"));
+  if (!Number.isFinite(size) || size <= 0) {
+    const buf = new Uint8Array(await asset.arrayBuffer());
+    size = buf.byteLength;
+    body = new Blob([buf]).stream();
+  }
+
+  let start, end;
+  if (m[1] === "") { // "bytes=-500": the last 500 bytes
+    start = Math.max(0, size - Number(m[2] || 0));
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) {
+    body?.cancel();
+    return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+  }
+
+  headers.set("content-range", `bytes ${start}-${end}/${size}`);
+  headers.set("content-length", String(end - start + 1));
+  if (request.method === "HEAD") {
+    body?.cancel();
+    return new Response(null, { status: 206, headers });
+  }
+  return new Response(slice(body, start, end), { status: 206, headers });
+}
+
+/** Passes through only bytes start..end (inclusive) of a stream. */
+function slice(body, start, end) {
+  let pos = 0;
+  const reader = body.getReader();
+  return new ReadableStream({
+    async pull(controller) {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) { controller.close(); return; }
+        const from = Math.max(start - pos, 0);
+        const to = Math.min(end - pos + 1, value.byteLength);
+        pos += value.byteLength;
+        if (to > from) controller.enqueue(value.subarray(from, to));
+        if (pos > end) { controller.close(); reader.cancel(); return; }
+        if (to > from) return;
+      }
+    },
+    cancel(reason) { reader.cancel(reason); },
+  });
+}
 
 async function signup(request, env) {
   const wantsJson = (request.headers.get("accept") || "").includes("application/json");
@@ -95,7 +169,7 @@ function json(body, status = 200) {
 const ENTRIES_TTL = 60;
 
 async function entries(slug, request, ctx) {
-  const event = liveEvents.events.find((e) => e.slug === slug);
+  const event = liveEvents.events.find((e) => e.slug === slug) || (await registryEvent(slug));
   if (!event) return json({ ok: false, error: "No such event." }, 404);
 
   const cache = caches.default;
@@ -107,7 +181,7 @@ async function entries(slug, request, ctx) {
   const parts = await Promise.all(
     event.parts.map(async (part) => {
       try {
-        const list = await fetchEntries(part.sheet, { cf: { cacheTtl: ENTRIES_TTL, cacheEverything: true } });
+        const list = await fetchEntries(part.sheet, { cf: { cacheTtl: ENTRIES_TTL, cacheEverything: true } }, event.withdrawn);
         return { key: part.key, entries: list };
       } catch (err) {
         console.error("entries fetch failed", slug, part.key, err);
@@ -126,4 +200,96 @@ async function entries(slug, request, ctx) {
   });
   if (ok) ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
+}
+
+/* ------------------------------------------------------- events sheet */
+
+/*
+ * Events added in the club's events Google Sheet (see
+ * scripts/google-apps-script/entries-sync.gs) go live without a deploy:
+ * /events/<slug> serves a blank built page with that event filled in, and
+ * /api/entries/<slug> reads the entry list the sheet links to. Only sheets
+ * linked from that one club-owned sheet (or live-events.json) are ever read.
+ */
+const REGISTRY_TTL = 60;
+
+async function registryEvents() {
+  if (!liveEvents.registry) return [];
+  try {
+    const res = await fetch(sheetCsvUrl(liveEvents.registry), { redirect: "follow", cf: { cacheTtl: REGISTRY_TTL, cacheEverything: true } });
+    if (!res.ok || !(res.headers.get("content-type") || "").includes("text/csv")) return [];
+    const rows = readCsv(await res.text());
+    const head = (rows[0] || []).map((h) => h.trim().toLowerCase());
+    const col = (re) => head.findIndex((h) => re.test(h));
+    const c = { name: col(/^event/), date: col(/date/), page: col(/website/), sheet: col(/entry list/) };
+    if (c.name < 0 || c.page < 0 || c.sheet < 0) return [];
+    return rows.slice(1).flatMap((r) => {
+      const slug = ((r[c.page] || "").match(/\/events\/([a-z0-9-]+)/) || [])[1];
+      const sheet = ((r[c.sheet] || "").match(/\/spreadsheets\/d\/([\w-]{20,})/) || [])[1];
+      const name = (r[c.name] || "").trim().slice(0, 120);
+      if (!slug || !sheet || !name || slug.startsWith("_")) return [];
+      const date = parseDate(c.date >= 0 ? r[c.date] : "");
+      return [{ slug, name, date, parts: [{ key: "main", label: "Entries", detail: "", sheet }] }];
+    });
+  } catch (err) {
+    console.error("events sheet unavailable", err);
+    return [];
+  }
+}
+
+async function registryEvent(slug) {
+  return (await registryEvents()).find((e) => e.slug === slug) || null;
+}
+
+/** "1/17/2027" or "2027-01-17" -> Date (UTC noon, so the day never shifts). */
+function parseDate(text) {
+  const t = (text || "").trim();
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+  m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return new Date(Date.UTC(+m[3], +m[1] - 1, +m[2], 12));
+  const d = new Date(t);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+const escapeHtml = (s) => s.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+
+async function eventPage(request, env, ctx) {
+  const url = new URL(request.url);
+  // The blank page is only ever served filled in.
+  if (url.pathname.startsWith("/events/_template")) return env.ASSETS.fetch(new Request(new URL("/404", url)));
+  const asset = await env.ASSETS.fetch(request);
+  const m = url.pathname.match(/^\/events\/([a-z0-9-]+)\/?$/);
+  if (asset.status !== 404 || !m) return asset;
+  const event = await registryEvent(m[1]);
+  if (!event) return asset;
+  if (!url.pathname.endsWith("/")) return Response.redirect(`${url.origin}${url.pathname}/`, 308);
+
+  const tpl = await env.ASSETS.fetch(new Request(new URL("/events/_template/", url), { headers: { accept: "text/html" } }));
+  if (!tpl.ok) return asset;
+  const display = event.date
+    ? event.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
+    : "";
+
+  // The entry list is fetched here too, so the page arrives already filled in.
+  const list = await entries(event.slug, request, ctx);
+  const body = list.ok ? await list.json() : { fetchedAt: new Date().toISOString(), parts: [{ key: "main", entries: null }] };
+  const payload = {
+    slug: event.slug,
+    date: event.date ? event.date.toISOString().slice(0, 10) : "",
+    parts: [{ key: "main", label: "Entries", detail: "" }],
+    entries: { fetchedAt: body.fetchedAt, parts: body.parts },
+    live: null,
+  };
+  const html = (await tpl.text())
+    .replace(/(<script[^>]*id="event-data"[^>]*>)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(payload).replace(/</g, "\\u003c") + b)
+    // Functions, not strings, so a "$" in an event name is not read as a pattern.
+    .replaceAll("__EVENT_NAME__", () => escapeHtml(event.name))
+    .replaceAll("__EVENT_DATE__", () => escapeHtml(display))
+    .replaceAll("__EVENT_ISO__", () => payload.date)
+    .replaceAll("__SLUG__", () => event.slug)
+    .replaceAll("/events/_template/", () => `/events/${event.slug}/`);
+  return new Response(html, {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" },
+  });
 }

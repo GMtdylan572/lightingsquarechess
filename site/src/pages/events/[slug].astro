@@ -19,7 +19,15 @@ import liveEvents from "@/data/live-events.json";
 import { fetchEntries } from "@/lib/entries.mjs";
 
 export function getStaticPaths() {
-  return liveEvents.events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+  const pages = liveEvents.events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+  // A blank page for events added later in the events Google Sheet. The
+  // Worker fills in the name, date and entries when /events/<slug> is not one
+  // of the pages above (see eventPage in worker/index.js).
+  pages.push({
+    params: { slug: "_template" },
+    props: { event: { slug: "__SLUG__", name: "__EVENT_NAME__", date: "__EVENT_ISO__", display: "__EVENT_DATE__", parts: [{ key: "main", label: "Entries", detail: "", sheet: "" }] } as any },
+  });
+  return pages;
 }
 
 type Part = { key: string; label: string; detail?: string; sheet: string };
@@ -28,8 +36,9 @@ const { event } = Astro.props as { event: Event };
 
 const parts = await Promise.all(
   event.parts.map(async (p) => {
+    if (!p.sheet) return { key: p.key, entries: null };
     try {
-      return { key: p.key, entries: await fetchEntries(p.sheet) };
+      return { key: p.key, entries: await fetchEntries(p.sheet, {}, (event as any).withdrawn ?? []) };
     } catch (err) {
       console.warn(`[events] ${event.slug}/${p.key}: ${(err as Error).message}`);
       return { key: p.key, entries: null };
@@ -200,7 +209,9 @@ const kicker = event.display;
         if (!s) return 0;
         if (t.includes("open")) return -100000;
         const nums = (t.match(/\d+/g) ?? []).map(Number);
-        const top = nums.length ? Math.max(...nums) : -1;
+        // No rating in the name ("First Move (unrated)"): the beginner group, listed last.
+        if (!nums.length) return 100000;
+        const top = Math.max(...nums);
         return t.startsWith("u") ? -top + 50000 : -top;
       };
       return score(a) - score(b) || a.localeCompare(b);
@@ -283,17 +294,18 @@ const kicker = event.display;
       if (sections.length > 1) {
         const chips = el("p", "mb-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9rem] text-muted-foreground");
         chips.append(el("span", "font-medium text-foreground", `${list.length} players`));
-        for (const [s, es] of sections) chips.append(el("span", "", `${s || "No section"}: ${es.length}`));
+        for (const [s, es] of sections) chips.append(el("span", "", `${s || "To be assigned"}: ${es.length}`));
         panel.append(chips);
       }
 
       let shown = 0;
+      const boxes: HTMLElement[] = [];
       for (const [section, es] of sections) {
         const sorted = [...es].sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || a.name.localeCompare(b.name));
         const rows = sorted.map((e, i) => ({ e, n: i + 1 })).filter(({ e }) => matches(e.name));
         if (rows.length === 0) continue;
         shown += rows.length;
-        const box = card(section || `${partLabel(state.part.entries)} entries`, `${es.length} ${es.length === 1 ? "player" : "players"}`);
+        const box = card(section || (sections.length > 1 ? "Section to be assigned" : (/entries/i.test(partLabel(state.part.entries)) ? partLabel(state.part.entries) : `${partLabel(state.part.entries)} entries`)), `${es.length} ${es.length === 1 ? "player" : "players"}`);
         const { wrap, tbody } = table([
           { label: "#", cls: "w-12" },
           { label: "Name" },
@@ -319,8 +331,9 @@ const kicker = event.display;
           tbody.append(tr);
         }
         box.append(wrap);
-        panel.append(box);
+        boxes.push(box);
       }
+      panel.append(...boxes);
       if (shown === 0) empty(panel, "No player by that name", "Check the spelling, or try the other tournament.");
       panel.append(el("p", "mt-2 text-[0.82rem] text-muted-foreground", "Sorted by rating within each section. Sections may still be adjusted by the directors before round 1."));
     }
@@ -406,6 +419,7 @@ const kicker = event.display;
       if (parts.length > 1) panel.append(segmented(parts.map((p) => ({ value: p.key, label: p.label })), state.part.standings, (v) => { state.part.standings = v; render(); }, "Tournament"));
 
       let shown = 0;
+      const boxes: HTMLElement[] = [];
       for (const [section, ss] of groupBy(standings.filter((s) => s.part === state.part.standings), (s) => s.section ?? "")) {
         const latest = ss.reduce((a, b) => (b.afterRound >= a.afterRound ? b : a));
         const rows = latest.rows.filter((r) => matches(r.name));
@@ -433,8 +447,9 @@ const kicker = event.display;
           tbody.append(tr);
         }
         box.append(wrap);
-        panel.append(box);
+        boxes.push(box);
       }
+      panel.append(...boxes);
       if (shown === 0) empty(panel, "No player by that name", "Check the spelling.");
     }
 

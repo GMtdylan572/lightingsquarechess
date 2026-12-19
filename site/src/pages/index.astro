@@ -17,10 +17,10 @@ const laterChamps = openChamps.slice(1);
 const programs = [
   {
     href: "/programs/bay-area",
-    tag: "Fall 2026 · Enrolling now",
+    tag: "Spring 2027 · Enrolling now",
     title: "Bay Area classes and the monthly rated quads",
     body:
-      "Classes meet Tuesdays, September 8 to November 17, at De Anza Learning Center. The ten-session course, for players from unrated to USCF 1000, costs $15 per class.",
+      "The Spring 2027 Chess Introduction Class meets Tuesdays, January 12 to April 27, 7 to 8 PM, at New Concept Academy in Cupertino. Fifteen lessons at $15 each ($225), for beginners up.",
     figure: "24",
     figureNote: "rated quads run since 2023",
     photo: "https://i.ibb.co/Fq5BmC0n/bayarea-1s.jpg",
@@ -67,7 +67,7 @@ const events = [
     register: nextChamp.swiss.register,
     entries: nextChamp.swiss.entries,
   },
-  {
+  ...(nextChamp.blitz ? [{
     kind: "Championship · Blitz",
     date: nextChamp.date,
     when: day(nextChamp.display),
@@ -77,7 +77,7 @@ const events = [
     info: nextChamp.details ? "/championship#details" : undefined,
     register: nextChamp.blitz.register,
     entries: nextChamp.blitz.entries,
-  },
+  }] : []),
 ];
 /* Soonest first; same-day events keep their order (Swiss before blitz). */
 events.sort((a, b) => a.date.localeCompare(b.date));
@@ -112,15 +112,25 @@ events.sort((a, b) => a.date.localeCompare(b.date));
         </a>
       </div>
 
+      {/* The club promo: the full vertical video, captions and all, with club photos on either side so it fills the widescreen hero frame.
+          Nothing downloads until a visitor presses play. */}
       <figure class="overflow-hidden rounded-md border border-border bg-card p-2 shadow-sm sm:p-3">
-      <img
-        src="/home-hero-collage-hq.jpg"
-        alt="Lightning Square students coaching classes, playing chess and running tournaments"
-        width="3584"
-        height="2560"
-        fetchpriority="high"
-        class="h-auto w-full rounded-sm object-cover lg:max-h-[23rem]"
-      />
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster="/video/lightning-square-promo-v3.jpg"
+          width="1280"
+          height="720"
+          aria-label="Lightning Square Chess Club promo video, 2 minutes 20 seconds"
+          class="aspect-video h-auto w-full rounded-sm bg-black object-cover"
+        >
+          <source src="/video/lightning-square-promo-v3.mp4" type="video/mp4" />
+        </video>
+        <figcaption class="flex flex-wrap items-center justify-between gap-2 px-1 pt-2 text-[0.82rem] text-muted-foreground">
+          <span>Lightning Square in 2:20 · press play for sound</span>
+          <a href="https://www.youtube.com/shorts/4WIGGyBIT4k" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Watch on YouTube</a>
+        </figcaption>
       </figure>
     </div>
     {/* The next three events, in date order, with equal billing. */}
@@ -176,7 +186,7 @@ events.sort((a, b) => a.date.localeCompare(b.date));
         <p class="mt-4 font-mono text-[1.05rem] text-board-foreground/80">{girlsFestival.display} · {girlsFestival.venueName}, San José</p>
         <p class="mt-5 max-w-[56ch] leading-relaxed text-board-foreground/75">
           A free one-day tournament just for girls. Five rounds at {girlsFestival.control}, with rated
-          U800 and 800+ sections and an unrated First Move section for girls playing their first tournament.
+          U800 and 800+ sections and a non-rated First Move section for girls playing their first tournament.
           Trophies and medals in every section.
         </p>
 
@@ -230,9 +240,9 @@ events.sort((a, b) => a.date.localeCompare(b.date));
           </h2>
           <p class="mt-3 font-mono text-[1.05rem] text-muted-foreground">{nextChamp.display}</p>
           <p class="mt-5 max-w-[54ch] leading-relaxed text-muted-foreground">
-            Our seasonal championship is a bigger day than a quad: a rated Swiss
-            main tournament with prize money, then an evening blitz. Enter one
-            or both. Sections and the venue are confirmed closer to the date.
+            {nextChamp.blitz
+              ? "Our seasonal championship is a bigger day than a quad: a rated Swiss main tournament with prize money, then an evening blitz. Enter one or both. Sections and the venue are confirmed closer to the date."
+              : "Our seasonal championship is a bigger day than a quad: a rated Swiss main tournament with prize money. Sections and the venue are confirmed closer to the date."}
           </p>
 
           <div class="mt-7 flex flex-wrap gap-3">
@@ -245,14 +255,16 @@ events.sort((a, b) => a.date.localeCompare(b.date));
               <Bolt size={15} />
               Register: Swiss
             </a>
-            <a
-              href={nextChamp.blitz.register}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex h-12 items-center rounded-sm border border-input px-6 font-medium transition-colors hover:bg-accent"
-            >
-              Register: Blitz
-            </a>
+            {nextChamp.blitz && (
+              <a
+                href={nextChamp.blitz.register}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-12 items-center rounded-sm border border-input px-6 font-medium transition-colors hover:bg-accent"
+              >
+                Register: Blitz
+              </a>
+            )}
             <a
               href="/championship"
               class="inline-flex h-12 items-center gap-1.5 rounded-sm px-2 font-medium text-primary transition-colors hover:underline"

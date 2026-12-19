@@ -44,6 +44,10 @@ export const venues = {
     name: "Cupertino Library",
     address: "10800 Torre Ave, Cupertino, CA 95014",
   },
+  newConcept: {
+    name: "New Concept Academy",
+    address: "7335 Bollinger Rd, Unit A, Cupertino, CA 95014",
+  },
   domainHotel: {
     name: "Domain Hotel",
     address: "1085 E El Camino Real, Sunnyvale, CA 94087",
@@ -157,7 +161,7 @@ export const girlsFestival = {
     {
       name: "First Move",
       rated: false,
-      body: "For players new to tournament chess without a US Chess rating. No US Chess membership required. Not rated.",
+      body: "For players new to tournament chess without a US Chess rating. No US Chess membership required. Non-rated.",
       prize: "Medals to the top 5, and a one-year US Chess membership to the top new player",
     },
   ],
@@ -336,7 +340,8 @@ export type UpcomingChampionship = {
   season: string;
   name: string;
   swiss: { register: string; entries: string };
-  blitz: { register: string; entries: string };
+  /** Left out when the date has no evening blitz. */
+  blitz?: { register: string; entries: string };
   /** Filled in once confirmed. */
   time?: string;
   venue?: string;
@@ -423,13 +428,10 @@ export const upcomingChampionships: UpcomingChampionship[] = [
   },
   {
     date: "2027-03-14", display: "March 14, 2027", season: "Winter", name: "Winter Championship 2027",
+    // No evening blitz this time: the Swiss only.
     swiss: {
       register: "https://docs.google.com/forms/d/1RgfkRXerC4z5E922BlJ91LNIu6q3W7wjyPWGr1yhtUY/viewform",
       entries: "/events/winter-championship-2027",
-    },
-    blitz: {
-      register: "https://docs.google.com/forms/d/1NQI-3-hAokLFfqYuSn80XMOjNYfVXNRBjgJpddDawLc/viewform",
-      entries: "/events/winter-championship-2027#entries-blitz",
     },
   },
   {
@@ -532,22 +534,29 @@ export const championship = {
 
 /* -------------------------------------------------------------- programs */
 
+/* From the Spring 2027 registration form ("Chess Introduction Class
+   Sign Up-Spring 27'"). */
 export const bayAreaCurrent = {
-  term: "Fall 2026",
-  dates: "September 8 to November 17, 2026",
+  term: "Spring 2027",
+  title: "Chess Introduction Class",
+  dates: "January 12 to April 27, 2027",
+  short: "Jan 12–Apr 27",
   time: "7:00 to 8:00 PM",
-  venue: venues.deAnza,
-  /* Who the course is pitched at. Pages read this rather than repeating the
-     range in prose, so a change of level is a one-line edit. */
-  ratings: "unrated to USCF 1000",
-  note: "Tuesdays. No class on October 13.",
+  venue: venues.newConcept,
+  /* Who the course is pitched at. Pages read this rather than repeating it
+     in prose, so a change of level is a one-line edit. */
+  ratings: "complete beginners to players who know the rules and some basic tactics",
+  note: "Tuesdays. No class on February 16 (Presidents' Week).",
   cost: "$15 per class",
-  sessions: 10,
-  coaches: "Master-level players",
-  register: "https://forms.gle/DMheqHTJ5Nrts6Fd9",
+  total: "$225 for all 15 lessons",
+  payment: "Zelle to lightningsquarechess@gmail.com",
+  sessions: 15,
+  coaches: "CM Ivan Zhou, NM Jayden Wu, Sean Zhang",
+  register: "https://docs.google.com/forms/d/e/1FAIpQLSfojqrQaTTsKwpVf0IdE7b_dnPsAZhO5XtzOk4Bo0cOZde4iA/viewform",
 };
 
 export const bayAreaPast = [
+  { dates: "September 8 to November 17, 2026", note: "Tuesdays · 10 sessions · No class on October 13", venue: venues.deAnza, coaches: "Master-level players" },
   { dates: "January 7 to May 6, 2026", note: "Wednesdays", venue: venues.deAnza, coaches: "FM Dylan Tang, Vicky Qin, CM Luke Widjaja" },
   { dates: "September 9 to November 18, 2025", note: "No classes on October 14", venue: venues.deAnza, coaches: "Hank, Serena, Luke, Vicky" },
   { dates: "January 7 to April 29, 2025", note: "Tuesdays, 6:30–7:30 PM PST · 15 sessions · No classes on February 18 or April 15", venue: venues.deAnza, coaches: "Vicky, Hank, Serena" },

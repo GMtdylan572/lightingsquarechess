@@ -76,10 +76,12 @@ const format = [
            class="inline-flex h-11 items-center rounded-sm bg-primary px-5 text-[0.92rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90">
           Register: Swiss
         </a>
-        <a href={event.blitz.register} target="_blank" rel="noopener noreferrer"
-           class="inline-flex h-11 items-center rounded-sm border border-input px-5 text-[0.92rem] font-medium transition-colors hover:bg-accent">
-          Register: Blitz
-        </a>
+        {event.blitz && (
+          <a href={event.blitz.register} target="_blank" rel="noopener noreferrer"
+             class="inline-flex h-11 items-center rounded-sm border border-input px-5 text-[0.92rem] font-medium transition-colors hover:bg-accent">
+            Register: Blitz
+          </a>
+        )}
         <a href={event.swiss.entries}
            class="inline-flex h-11 items-center rounded-sm border border-input px-5 text-[0.92rem] font-medium transition-colors hover:bg-accent">
           Entries and pairings

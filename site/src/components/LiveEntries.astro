@@ -24,7 +24,7 @@ if (!event) throw new Error(`LiveEntries: no event "${slug}" in live-events.json
 const parts = await Promise.all(
   event.parts.map(async (p) => {
     try {
-      return { key: p.key, entries: await fetchEntries(p.sheet) };
+      return { key: p.key, entries: await fetchEntries(p.sheet, {}, (event as any).withdrawn ?? []) };
     } catch (err) {
       console.warn(`[LiveEntries] ${slug}/${p.key}: ${(err as Error).message}`);
       return { key: p.key, entries: null };
@@ -63,7 +63,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, "\\u003c");
     </div>
   </div>
 
-  <div data-le-list class="grid items-start gap-4 md:grid-cols-2"></div>
+  <div data-le-list class="flex flex-col gap-4"></div>
 
   <script type="application/json" data-le-data set:html={payloadJson}></script>
 </section>
@@ -114,7 +114,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, "\\u003c");
       list.replaceChildren();
 
       if (!failed && all.length === 0) {
-        list.append(el("p", "rounded-md border border-dashed border-border bg-card p-6 text-muted-foreground md:col-span-2",
+        list.append(el("p", "rounded-md border border-dashed border-border bg-card p-6 text-muted-foreground",
           "No entries yet. Be the first to sign up!"));
         return;
       }
@@ -143,16 +143,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, "\\u003c");
           cards.push(card);
         });
 
-      /* Two columns: the strongest section on the left, the others stacked
-         on the right (U800, then First Move under it). */
-      if (cards.length <= 1) list.append(...cards);
-      else {
-        const left = el("div", "flex flex-col gap-4");
-        const right = el("div", "flex flex-col gap-4");
-        left.append(cards[0]);
-        right.append(...cards.slice(1));
-        list.append(left, right);
-      }
+      list.append(...cards);
 
       if (q && !list.children.length) list.append(el("p", "text-muted-foreground", `No player matches "${query}".`));
     }

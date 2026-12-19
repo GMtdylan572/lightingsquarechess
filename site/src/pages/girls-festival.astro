@@ -15,19 +15,19 @@ const eventJsonLd = {
   location: { "@type": "Place", name: "San Jose, California", address: "San Jose, CA" },
   isAccessibleForFree: true,
   organizer: { "@type": "Organization", name: org.name, email: org.email },
-  description: "A free five-round Swiss chess tournament for girls in grades K–12, with US Chess-rated and unrated sections.",
+  description: "A free five-round Swiss chess tournament for girls in grades K–12, with US Chess-rated and non-rated sections.",
 };
 ---
 <Base
   title={gf.name}
-  description="A free one-day chess tournament for girls in grades K–12 in San Jose on Saturday, December 19, 2026. Five rounds, G/30 d5, with rated U800 and 800+ sections and an unrated First Move section."
+  description="A free one-day chess tournament for girls in grades K–12 in San Jose on Saturday, December 19, 2026. Five rounds, G/30 d5, with rated U800 and 800+ sections and a non-rated First Move section."
 >
   <script is:inline set:html={JSON.stringify(eventJsonLd)} type="application/ld+json" />
 
   <PageHeader
     kicker="Free entry · Girls K–12"
     title={gf.name}
-    lede={`${gf.display}, in San Jose. A five-round Swiss with two US Chess-rated sections and an unrated section for first-time players.`}
+    lede={`${gf.display}, in San Jose. A five-round Swiss with two US Chess-rated sections and a non-rated section for first-time players.`}
     crumbs={[{ href: "/", label: "Home" }, { href: "/tournaments", label: "Tournaments" }]}
   />
 
@@ -122,7 +122,7 @@ const eventJsonLd = {
       <div class="grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-3">
         {gf.sections.map((s) => (
           <article class="flex flex-col bg-card p-6">
-            <p class="label mb-2">{s.rated ? "US Chess-rated" : "Unrated"}</p>
+            <p class="label mb-2">{s.rated ? "US Chess-rated" : "Non-rated"}</p>
             <h3 class="mb-3 text-[1.5rem] font-semibold">{s.name}</h3>
             <p class="mb-5 text-[0.92rem] leading-relaxed text-muted-foreground">{s.body}</p>
             <div class="mt-auto rounded-sm bg-secondary p-4">

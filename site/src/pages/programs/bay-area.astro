@@ -3,51 +3,45 @@ import Base from "@/layouts/Base.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import { bayAreaCurrent as now, bayAreaPast as past } from "@/data/site";
 
-/* Ten sessions, one per class, for players from unrated to USCF 1000, with
-   the bulk of the course devoted to middlegame and endgame decisions. */
-const outline = [
-  "Middlegame thinking: forcing moves, candidate moves, and a blunder check before every decision",
-  "Piece activity: improving the worst-placed piece and finding useful squares",
-  "Open files and outposts: putting rooks and knights where they have lasting influence",
-  "Pawn structures: isolated, doubled, and backward pawns—and the plans each structure suggests",
-  "King safety: recognizing when to attack, when to defend, and when to simplify",
-  "Calculation: building short, accurate variations from checks, captures, and threats",
-  "Trading with a purpose: exchanges, simplification, and choosing the right endgame",
-  "King and pawn endings: opposition, the square rule, and creating a passed pawn",
-  "Practical rook endings: active rooks, cutting off the king, and playing behind passed pawns",
-  "Endgame workshop: essential mates, clock management, and a complete-game review",
+/* The experience levels the Spring 2027 registration form offers. */
+const levels = [
+  "No experience",
+  "Knows the rules",
+  "Knows the rules and some basic tactics",
+  "More advanced than a beginner",
 ];
 ---
 <Base
   title="Bay Area Program"
-  description="Fall 2026 in-person chess classes serving San Francisco and the Bay Area: Tuesdays, September 8 to November 17, 7:00 to 8:00 PM, $15 per class."
+  description="Spring 2027 Chess Introduction Class in Cupertino: Tuesdays, January 12 to April 27, 2027, 7:00 to 8:00 PM at New Concept Academy. 15 lessons, $15 each."
 >
   <PageHeader
-    kicker="Fall 2026 · San Francisco and Bay Area"
+    kicker={`${now.term} · Cupertino and the Bay Area`}
     title="Bay Area classes"
-    lede={`A ten-session middlegame and endgame course for players from ${now.ratings}, taught by master-level players, $15 per class.`}
+    lede={`${now.title}: ${now.sessions} Tuesday-evening lessons for ${now.ratings}, ${now.cost}.`}
     crumbs={[{ href: "/", label: "Home" }, { href: "/programs", label: "Programs" }]}
   />
 
   <section class="mx-auto max-w-6xl px-5 py-16">
     <div class="grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <h2 class="mb-4 text-2xl font-semibold">What the course covers</h2>
+        <h2 class="mb-4 text-2xl font-semibold">Who the class is for</h2>
         <p class="mb-6 max-w-[58ch] leading-relaxed text-muted-foreground">
-          The course assumes you already know how the pieces move and is designed
-          for players from {now.ratings}. Most sessions focus on practical
-          middlegame plans and the endgames that arise from them, with calculation
-          and blunder prevention built into every lesson. Every session ends with
-          a played game and guided review.
+          The {now.title} is for {now.ratings}. No experience is needed. When you
+          register, you pick which of these describes your child best.
         </p>
-        <ol class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
-          {outline.map((item, i) => (
+        <ul class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
+          {levels.map((item, i) => (
             <li class="flex gap-4 p-4">
               <span class="font-mono text-[0.8rem] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               <span class="text-[0.95rem]">{item}</span>
             </li>
           ))}
-        </ol>
+        </ul>
+        <p class="mt-6 max-w-[58ch] text-[0.9rem] leading-relaxed text-muted-foreground">
+          For everyone's safety, students stay calm in the classroom after each
+          class: no running, tag or rough play.
+        </p>
       </div>
 
       <aside class="lg:col-span-5">
@@ -65,6 +59,7 @@ const outline = [
             <div>
               <dt class="label mb-1">Cost</dt>
               <dd class="font-mono text-[0.95rem] font-medium">{now.cost}</dd>
+              <dd class="mt-0.5 text-[0.78rem] text-muted-foreground">{now.total}</dd>
             </div>
             <div>
               <dt class="label mb-1">Sessions</dt>
@@ -72,15 +67,12 @@ const outline = [
             </div>
           </dl>
           <p class="mb-2 text-[0.86rem] text-muted-foreground">{now.note}</p>
-          <p class="mb-5 text-[0.86rem] text-muted-foreground">Coaches: {now.coaches}</p>
+          <p class="mb-2 text-[0.86rem] text-muted-foreground">Coaches: {now.coaches}</p>
+          <p class="mb-5 text-[0.86rem] text-muted-foreground">Payment: {now.payment}</p>
           <div class="flex flex-wrap gap-2">
             <a href={now.register} target="_blank" rel="noopener noreferrer"
                class="inline-flex h-11 flex-1 items-center justify-center rounded-sm bg-primary px-5 font-medium text-primary-foreground transition-colors hover:bg-primary/90">
               Register
-            </a>
-            <a href="/fall-2026-class-flyer.pdf" target="_blank" rel="noopener noreferrer"
-               class="inline-flex h-11 items-center justify-center rounded-sm border border-input px-4 text-[0.9rem] font-medium transition-colors hover:bg-accent">
-              Flyer (PDF)
             </a>
           </div>
         </div>

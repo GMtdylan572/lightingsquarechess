@@ -84,19 +84,35 @@ export function parseEntries(csv) {
     seen.add(key);
     const ratingText = col.rating >= 0 ? (r[col.rating] ?? "").trim() : "";
     const rating = /^\d{1,4}/.test(ratingText) ? Number.parseInt(ratingText, 10) : null;
-    const section = col.section >= 0 ? (r[col.section] ?? "").trim().slice(0, 40) : "";
+    // The festival form first said "First Move (unrated)", later "(Non-rated)":
+    // show both as one section, with the club's word.
+    const section = col.section >= 0
+      ? (r[col.section] ?? "").trim().replace(/\(\s*un-?rated\s*\)/i, "(Non-rated)").slice(0, 40)
+      : "";
     entries.push({ name, id, rating, section });
   }
   return entries;
 }
 
+/**
+ * Players who withdrew, listed by US Chess ID or name in live-events.json
+ * ("withdrawn"). They are left off the website even while their row is still
+ * in the Google Sheet.
+ */
+export function dropWithdrawn(entries, withdrawn = []) {
+  if (!withdrawn.length) return entries;
+  const norm = (s) => String(s).toLowerCase().replace(/\s+/g, " ").trim();
+  const out = new Set(withdrawn.map((w) => (/^\d{7,}$/.test(String(w).trim()) ? String(w).trim() : norm(w))));
+  return entries.filter((e) => !(e.id && out.has(e.id)) && !out.has(norm(e.name)));
+}
+
 /** Fetch one sheet and parse it. Throws if Google sends anything but CSV
     (a sign-in page, an error page), so HTML can never be shown as data. */
-export async function fetchEntries(sheetId, init = {}) {
+export async function fetchEntries(sheetId, init = {}, withdrawn = []) {
   const res = await fetch(sheetCsvUrl(sheetId), { redirect: "follow", ...init });
   const type = res.headers.get("content-type") || "";
   if (!res.ok || !type.includes("text/csv")) {
     throw new Error(`Entry sheet unavailable (${res.status} ${type.split(";")[0] || "no type"}).`);
   }
-  return parseEntries(await res.text());
+  return dropWithdrawn(parseEntries(await res.text()), withdrawn);
 }

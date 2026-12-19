@@ -16,7 +16,7 @@ const next = upcoming[0];
   <PageHeader
     kicker="Registration open"
     title="Upcoming championships"
-    lede="Each championship pairs a rated Swiss main tournament with an evening blitz. The two halves are entered separately, so you can play either one or both."
+    lede="Each championship is a rated Swiss main tournament, most with an evening blitz too. The two are entered separately, so you can play either one or both."
     crumbs={[{ href: "/", label: "Home" }, { href: "/tournaments", label: "Tournaments" }]}
   />
 
@@ -52,7 +52,7 @@ const next = upcoming[0];
         <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {[
             { label: "Swiss main tournament", when: next.details ? `From ${next.details.roundTimes[0]}` : "Daytime", links: next.swiss },
-            { label: "Evening blitz", when: next.blitzTime ? `From ${next.blitzTime}` : "Evening", links: next.blitz },
+            ...(next.blitz ? [{ label: "Evening blitz", when: next.blitzTime ? `From ${next.blitzTime}` : "Evening", links: next.blitz }] : []),
           ].map((part) => (
             <div class="rounded-sm bg-secondary p-5">
               <p class="label mb-1">{part.when}</p>
@@ -101,7 +101,7 @@ const next = upcoming[0];
             </div>
             {[
               { label: "Swiss", links: e.swiss },
-              { label: "Blitz", links: e.blitz },
+              ...(e.blitz ? [{ label: "Blitz", links: e.blitz }] : []),
             ].map((part) => (
               <div class="lg:col-span-4">
                 <p class="label mb-2">{part.label}</p>
