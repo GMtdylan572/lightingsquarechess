@@ -195,12 +195,6 @@ const kicker = event.display;
     const partLabel = (key: string) => data.parts.find((p) => p.key === key)?.label ?? key;
     const time = (iso?: string) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "");
 
-    // Ratings for pairings come from the entry list when the post leaves them out.
-    function ratingOf(name: string): number | null {
-      const n = norm(name);
-      for (const p of data.entries.parts) for (const e of p.entries ?? []) if (norm(e.name) === n) return e.rating;
-      return null;
-    }
 
     const sectionSort = (a: string, b: string) => {
       // Strongest section first: "Open" / "800-1599" / "800+" before "U800" before unrated groups.
@@ -386,8 +380,6 @@ const kicker = event.display;
           for (const [i, name] of [g.white, g.black].entries()) {
             const td = el("td", "px-4 py-3");
             td.append(nameNode(name, "block font-medium"));
-            const r = ratingOf(name);
-            if (r !== null || /bye/i.test(name) === false) td.append(el("span", "font-mono text-[0.75rem] text-muted-foreground", r ?? "Unrated"));
             tr.append(td);
             if (i === 0) tr.append(el("td", "px-2 py-3 text-center font-mono text-[0.9rem] font-bold", resultCell(g.result)));
           }
@@ -439,8 +431,6 @@ const kicker = event.display;
           tr.append(el("td", `px-4 py-2.5 font-mono text-[0.85rem] ${top ? "font-bold text-primary" : "text-muted-foreground"}`, r.place));
           const td = el("td", "px-4 py-2.5");
           td.append(nameNode(r.name, "font-medium"));
-          const rating = r.rating ?? ratingOf(r.name);
-          if (rating !== null) td.append(el("span", "ml-2 font-mono text-[0.75rem] text-muted-foreground", rating));
           tr.append(td);
           tr.append(el("td", "px-4 py-2.5 text-right font-mono font-bold", String(r.score).replace(".5", "½").replace(/^0½/, "½")));
           if (hasTb) tr.append(el("td", "hidden px-4 py-2.5 text-right font-mono text-[0.78rem] text-muted-foreground sm:table-cell", r.tiebreaks ?? ""));
