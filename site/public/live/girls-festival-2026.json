@@ -1,5 +1,5 @@
 {
-  "notice": "Round 2 pairings are up for U800 and First Move. 800+ round 2 pairings are coming next.",
+  "notice": "Round 2 pairings are up for all three sections. Please confirm your board at the venue.",
   "rounds": [
     {
       "part": "festival",
@@ -10,47 +10,44 @@
           "board": 1,
           "white": "Emma Wei",
           "black": "Andrea Rao",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 2,
           "white": "Palak Bansal",
           "black": "Anika Kalidindi",
-          "result": ""
+          "result": "0F-1F"
         },
         {
           "board": 3,
           "white": "Nihira Tagarathi",
           "black": "Vilomi Tapan Mehta",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 4,
           "white": "Anika Aravind",
           "black": "Jhih Ai Wang",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 5,
           "white": "Celina Liang",
           "black": "Jaiyanti Reddy",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 6,
-          "white": "Samanvitha Sainath",
+          "white": "Senja Sairamkumar",
           "black": "Collina Ke",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 7,
-          "white": "Joshika Buditi",
-          "black": "Senja Sairamkumar",
-          "result": ""
+          "white": "Sia Kurkure",
+          "black": "Evelyn Peng Zhao",
+          "result": "1-0"
         }
-      ],
-      "byes": [
-        "Evelyn Peng Zhao (full-point bye)"
       ]
     },
     {
@@ -220,10 +217,144 @@
         "Chloe Zhang (full-point bye)",
         "Sumanasvi Rosanna (half-point bye)"
       ]
+    },
+    {
+      "part": "festival",
+      "round": 2,
+      "section": "800+",
+      "games": [
+        {
+          "board": 1,
+          "white": "Andrea Rao",
+          "black": "Anika Aravind",
+          "result": ""
+        },
+        {
+          "board": 2,
+          "white": "Jaiyanti Reddy",
+          "black": "Sia Kurkure",
+          "result": ""
+        },
+        {
+          "board": 3,
+          "white": "Vilomi Tapan Mehta",
+          "black": "Anika Kalidindi",
+          "result": ""
+        },
+        {
+          "board": 4,
+          "white": "Collina Ke",
+          "black": "Emma Wei",
+          "result": ""
+        },
+        {
+          "board": 5,
+          "white": "Jhih Ai Wang",
+          "black": "Senja Sairamkumar",
+          "result": ""
+        },
+        {
+          "board": 6,
+          "white": "Celina Liang",
+          "black": "Nihira Tagarathi",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Evelyn Peng Zhao (full-point bye)"
+      ]
     }
   ],
-  "updated": "2026-12-19T19:36:39.395Z",
+  "updated": "2026-12-19T19:39:41.781Z",
   "standings": [
+    {
+      "part": "festival",
+      "afterRound": 1,
+      "section": "800+",
+      "final": false,
+      "rows": [
+        {
+          "place": "1-7",
+          "name": "Andrea Rao",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Sia Kurkure",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Vilomi Tapan Mehta",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Anika Aravind",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Jaiyanti Reddy",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Anika Kalidindi",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Collina Ke",
+          "score": 1
+        },
+        {
+          "place": "8-16",
+          "name": "Palak Bansal",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Samanvitha Sainath",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Senja Sairamkumar",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Emma Wei",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Nihira Tagarathi",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Jhih Ai Wang",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Celina Liang",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Joshika Buditi",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Evelyn Peng Zhao",
+          "score": 0
+        }
+      ]
+    },
     {
       "part": "festival",
       "afterRound": 1,
