@@ -1,5 +1,5 @@
 {
-  "notice": "U800 round 3 pairings are up. First Move round 2 results and standings are posted.",
+  "notice": "Round 3 pairings are up for 800+ and U800. Please confirm your board at the venue.",
   "rounds": [
     {
       "part": "festival",
@@ -227,37 +227,37 @@
           "board": 1,
           "white": "Andrea Rao",
           "black": "Anika Aravind",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 2,
           "white": "Jaiyanti Reddy",
           "black": "Sia Kurkure",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 3,
           "white": "Vilomi Tapan Mehta",
           "black": "Anika Kalidindi",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 4,
           "white": "Collina Ke",
           "black": "Emma Wei",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 5,
           "white": "Jhih Ai Wang",
           "black": "Senja Sairamkumar",
-          "result": ""
+          "result": "1/2-1/2"
         },
         {
           "board": 6,
           "white": "Celina Liang",
           "black": "Nihira Tagarathi",
-          "result": ""
+          "result": "1/2-1/2"
         }
       ],
       "byes": [
@@ -318,9 +318,55 @@
           "result": ""
         }
       ]
+    },
+    {
+      "part": "festival",
+      "round": 3,
+      "section": "800+",
+      "games": [
+        {
+          "board": 1,
+          "white": "Sia Kurkure",
+          "black": "Andrea Rao",
+          "result": ""
+        },
+        {
+          "board": 2,
+          "white": "Anika Aravind",
+          "black": "Vilomi Tapan Mehta",
+          "result": ""
+        },
+        {
+          "board": 3,
+          "white": "Anika Kalidindi",
+          "black": "Jaiyanti Reddy",
+          "result": ""
+        },
+        {
+          "board": 4,
+          "white": "Evelyn Peng Zhao",
+          "black": "Emma Wei",
+          "result": ""
+        },
+        {
+          "board": 5,
+          "white": "Jhih Ai Wang",
+          "black": "Collina Ke",
+          "result": ""
+        },
+        {
+          "board": 6,
+          "white": "Senja Sairamkumar",
+          "black": "Nihira Tagarathi",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Celina Liang (full-point bye)"
+      ]
     }
   ],
-  "updated": "2026-12-19T20:45:19.105Z",
+  "updated": "2026-12-19T20:53:57.371Z",
   "standings": [
     {
       "part": "festival",
@@ -590,6 +636,94 @@
         {
           "place": "6",
           "name": "Leanna Tong",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "part": "festival",
+      "afterRound": 2,
+      "section": "800+",
+      "final": false,
+      "rows": [
+        {
+          "place": "1-3",
+          "name": "Andrea Rao",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Sia Kurkure",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Vilomi Tapan Mehta",
+          "score": 2
+        },
+        {
+          "place": "4-9",
+          "name": "Anika Aravind",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Jaiyanti Reddy",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Emma Wei",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Anika Kalidindi",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Collina Ke",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Evelyn Peng Zhao",
+          "score": 1
+        },
+        {
+          "place": "10-13",
+          "name": "Senja Sairamkumar",
+          "score": 0.5
+        },
+        {
+          "place": "",
+          "name": "Nihira Tagarathi",
+          "score": 0.5
+        },
+        {
+          "place": "",
+          "name": "Jhih Ai Wang",
+          "score": 0.5
+        },
+        {
+          "place": "",
+          "name": "Celina Liang",
+          "score": 0.5
+        },
+        {
+          "place": "14-16",
+          "name": "Palak Bansal",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Samanvitha Sainath",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Joshika Buditi",
           "score": 0
         }
       ]
