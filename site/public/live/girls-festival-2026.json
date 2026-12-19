@@ -1,5 +1,5 @@
 {
-  "notice": "Round 1 pairings are up. Round 1 starts at 10:00 AM. Please confirm your board at the venue.",
+  "notice": "Round 2 pairings are up for First Move. 800+ and U800 round 2 pairings are coming next.",
   "rounds": [
     {
       "part": "festival",
@@ -127,25 +127,87 @@
           "board": 19,
           "white": "Molly Wu",
           "black": "Leanna Tong",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 20,
           "white": "Aria Zhang",
           "black": "Priyashi Das",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 21,
           "white": "Yi Pak",
-          "black": "Sabhyata Dubey",
+          "black": "Luly Lee",
+          "result": "1-0"
+        }
+      ]
+    },
+    {
+      "part": "festival",
+      "round": 2,
+      "section": "First Move (Non-rated)",
+      "games": [
+        {
+          "board": 19,
+          "white": "Priyashi Das",
+          "black": "Molly Wu",
+          "result": ""
+        },
+        {
+          "board": 20,
+          "white": "Leanna Tong",
+          "black": "Yi Pak",
+          "result": ""
+        },
+        {
+          "board": 21,
+          "white": "Luly Lee",
+          "black": "Aria Zhang",
           "result": ""
         }
-      ],
-      "byes": [
-        "Luly (full-point bye)"
       ]
     }
   ],
-  "updated": "2026-12-19T18:15:33.908Z"
+  "updated": "2026-12-19T19:30:40.550Z",
+  "standings": [
+    {
+      "part": "festival",
+      "afterRound": 1,
+      "section": "First Move (Non-rated)",
+      "final": false,
+      "rows": [
+        {
+          "place": "1-3",
+          "name": "Molly Wu",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Priyashi Das",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Yi Pak",
+          "score": 1
+        },
+        {
+          "place": "4-6",
+          "name": "Leanna Tong",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Aria Zhang",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Luly Lee",
+          "score": 0
+        }
+      ]
+    }
+  ]
 }
