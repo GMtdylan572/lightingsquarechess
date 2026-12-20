@@ -1,5 +1,5 @@
 {
-  "notice": "Round 3 results and standings are posted for all sections. Round 4 is underway.",
+  "notice": "Final round 5 pairings are up. Round 4 results and standings are posted for all sections.",
   "rounds": [
     {
       "part": "festival",
@@ -398,37 +398,37 @@
           "board": 1,
           "white": "Andrea Rao",
           "black": "Vilomi Tapan Mehta",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 2,
           "white": "Emma Wei",
           "black": "Sia Kurkure",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 3,
           "white": "Jaiyanti Reddy",
           "black": "Collina Ke",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 4,
           "white": "Senja Sairamkumar",
           "black": "Anika Aravind",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 5,
           "white": "Anika Kalidindi",
           "black": "Celina Liang",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 6,
           "white": "Nihira Tagarathi",
           "black": "Evelyn Peng Zhao",
-          "result": ""
+          "result": "0-1"
         }
       ],
       "byes": [
@@ -444,51 +444,52 @@
           "board": 9,
           "white": "Shriya Praveen",
           "black": "Keerthana Sreeram",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 10,
           "white": "Medhya Karnati",
           "black": "Aria Ponde",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 11,
           "white": "Hansini Sattu",
           "black": "Jiamo Huang",
-          "result": ""
+          "result": "1/2-1/2"
         },
         {
           "board": 12,
           "white": "Emery Liu",
           "black": "Enyi Lin",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 13,
           "white": "Jhih Fei Wang",
           "black": "Anika A Nayak",
-          "result": ""
+          "result": "1/2-1/2"
         },
         {
           "board": 14,
           "white": "Sumanasvi Rosanna",
           "black": "Sanvika Mukherjee",
-          "result": ""
+          "result": "1-0"
         },
         {
           "board": 15,
           "white": "Ariana Metz",
           "black": "Yuxin Zheng",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 16,
           "white": "Chloe Zhang",
           "black": "Trisha Hareesh",
-          "result": ""
+          "result": "1-0"
         }
-      ]
+      ],
+      "byes": []
     },
     {
       "part": "festival",
@@ -499,21 +500,142 @@
           "board": 19,
           "white": "Molly Wu",
           "black": "Yi Pak",
-          "result": ""
+          "result": "0-1"
         },
         {
           "board": 20,
           "white": "Priyashi Das",
           "black": "Leanna Tong",
-          "result": ""
+          "result": "1-0"
         }
       ],
       "byes": [
         "Aria Zhang (full-point bye)"
       ]
+    },
+    {
+      "part": "festival",
+      "round": 5,
+      "section": "800+",
+      "games": [
+        {
+          "board": 1,
+          "white": "Jaiyanti Reddy",
+          "black": "Andrea Rao",
+          "result": ""
+        },
+        {
+          "board": 2,
+          "white": "Vilomi Tapan Mehta",
+          "black": "Emma Wei",
+          "result": ""
+        },
+        {
+          "board": 3,
+          "white": "Sia Kurkure",
+          "black": "Senja Sairamkumar",
+          "result": ""
+        },
+        {
+          "board": 4,
+          "white": "Collina Ke",
+          "black": "Anika Kalidindi",
+          "result": ""
+        },
+        {
+          "board": 5,
+          "white": "Anika Aravind",
+          "black": "Celina Liang",
+          "result": ""
+        },
+        {
+          "board": 6,
+          "white": "Nihira Tagarathi",
+          "black": "Jhih Ai Wang",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Evelyn Peng Zhao (half-point bye)"
+      ]
+    },
+    {
+      "part": "festival",
+      "round": 5,
+      "section": "U800",
+      "games": [
+        {
+          "board": 9,
+          "white": "Aria Ponde",
+          "black": "Keerthana Sreeram",
+          "result": ""
+        },
+        {
+          "board": 10,
+          "white": "Emery Liu",
+          "black": "Shriya Praveen",
+          "result": ""
+        },
+        {
+          "board": 11,
+          "white": "Jiamo Huang",
+          "black": "Enyi Lin",
+          "result": ""
+        },
+        {
+          "board": 12,
+          "white": "Sumanasvi Rosanna",
+          "black": "Hansini Sattu",
+          "result": ""
+        },
+        {
+          "board": 13,
+          "white": "Anika A Nayak",
+          "black": "Medhya Karnati",
+          "result": ""
+        },
+        {
+          "board": 14,
+          "white": "Jhih Fei Wang",
+          "black": "Chloe Zhang",
+          "result": ""
+        },
+        {
+          "board": 15,
+          "white": "Yuxin Zheng",
+          "black": "Sanvika Mukherjee",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Ariana Metz (full-point bye)",
+        "Trisha Hareesh (half-point bye)"
+      ]
+    },
+    {
+      "part": "festival",
+      "round": 5,
+      "section": "First Move (Non-rated)",
+      "games": [
+        {
+          "board": 19,
+          "white": "Yi Pak",
+          "black": "Aria Zhang",
+          "result": ""
+        },
+        {
+          "board": 20,
+          "white": "Priyashi Das",
+          "black": "Molly Wu",
+          "result": ""
+        }
+      ],
+      "byes": [
+        "Leanna Tong (full-point bye)"
+      ]
     }
   ],
-  "updated": "2026-12-19T23:05:31.837Z",
+  "updated": "2026-12-20T00:07:24.913Z",
   "standings": [
     {
       "part": "festival",
@@ -1104,6 +1226,240 @@
         },
         {
           "place": "",
+          "name": "Luly Lee",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "part": "festival",
+      "afterRound": 4,
+      "section": "800+",
+      "final": false,
+      "rows": [
+        {
+          "place": "1",
+          "name": "Andrea Rao",
+          "score": 4
+        },
+        {
+          "place": "2-3",
+          "name": "Jaiyanti Reddy",
+          "score": 3
+        },
+        {
+          "place": "",
+          "name": "Emma Wei",
+          "score": 3
+        },
+        {
+          "place": "4-5",
+          "name": "Vilomi Tapan Mehta",
+          "score": 2.5
+        },
+        {
+          "place": "",
+          "name": "Senja Sairamkumar",
+          "score": 2.5
+        },
+        {
+          "place": "6-9",
+          "name": "Sia Kurkure",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Anika Kalidindi",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Collina Ke",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Evelyn Peng Zhao",
+          "score": 2
+        },
+        {
+          "place": "10-12",
+          "name": "Anika Aravind",
+          "score": 1.5
+        },
+        {
+          "place": "",
+          "name": "Jhih Ai Wang",
+          "score": 1.5
+        },
+        {
+          "place": "",
+          "name": "Celina Liang",
+          "score": 1.5
+        },
+        {
+          "place": "13",
+          "name": "Nihira Tagarathi",
+          "score": 0.5
+        },
+        {
+          "place": "14-16",
+          "name": "Palak Bansal",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Samanvitha Sainath",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Joshika Buditi",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "part": "festival",
+      "afterRound": 4,
+      "section": "U800",
+      "final": false,
+      "rows": [
+        {
+          "place": "1",
+          "name": "Keerthana Sreeram",
+          "score": 4
+        },
+        {
+          "place": "2-4",
+          "name": "Aria Ponde",
+          "score": 3
+        },
+        {
+          "place": "",
+          "name": "Emery Liu",
+          "score": 3
+        },
+        {
+          "place": "",
+          "name": "Shriya Praveen",
+          "score": 3
+        },
+        {
+          "place": "5-6",
+          "name": "Jiamo Huang",
+          "score": 2.5
+        },
+        {
+          "place": "",
+          "name": "Hansini Sattu",
+          "score": 2.5
+        },
+        {
+          "place": "7-11",
+          "name": "Sumanasvi Rosanna",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Enyi Lin",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Medhya Karnati",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Yuxin Zheng",
+          "score": 2
+        },
+        {
+          "place": "",
+          "name": "Chloe Zhang",
+          "score": 2
+        },
+        {
+          "place": "12-13",
+          "name": "Jhih Fei Wang",
+          "score": 1.5
+        },
+        {
+          "place": "",
+          "name": "Anika A Nayak",
+          "score": 1.5
+        },
+        {
+          "place": "14-16",
+          "name": "Sanvika Mukherjee",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Ariana Metz",
+          "score": 1
+        },
+        {
+          "place": "",
+          "name": "Reva Kashyap",
+          "score": 1
+        },
+        {
+          "place": "17-20",
+          "name": "Yahvi Singh",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Advika Reddy Mudireddy",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Samhita Kulkarni",
+          "score": 0
+        },
+        {
+          "place": "",
+          "name": "Trisha Hareesh",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "part": "festival",
+      "afterRound": 4,
+      "section": "First Move (Non-rated)",
+      "final": false,
+      "rows": [
+        {
+          "place": "1",
+          "name": "Yi Pak",
+          "score": 4
+        },
+        {
+          "place": "2",
+          "name": "Priyashi Das",
+          "score": 3
+        },
+        {
+          "place": "3",
+          "name": "Molly Wu",
+          "score": 2
+        },
+        {
+          "place": "4",
+          "name": "Aria Zhang",
+          "score": 1.5
+        },
+        {
+          "place": "5",
+          "name": "Leanna Tong",
+          "score": 1
+        },
+        {
+          "place": "6",
           "name": "Luly Lee",
           "score": 0.5
         }
