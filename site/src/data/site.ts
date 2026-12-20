@@ -586,8 +586,8 @@ export const championship = {
 export const bayAreaCurrent = {
   term: "Spring 2027",
   title: "Chess Introduction Class",
-  dates: "January 12 to April 20, 2027",
-  short: "Jan 12–Apr 20",
+  dates: "January 12 to April 27, 2027",
+  short: "Jan 12–Apr 27",
   time: "7:00 to 8:00 PM",
   venue: venues.newConcept,
   /* Who the course is pitched at. Pages read this rather than repeating it
@@ -595,9 +595,9 @@ export const bayAreaCurrent = {
   ratings: "complete beginners to players who know the rules and some basic tactics",
   note: "Tuesdays. No class on February 16 (Presidents' Week).",
   cost: "$15 per class",
-  total: "$210 for all 14 lessons",
+  total: "$225 for all 15 lessons",
   payment: "Zelle to lightningsquarechess@gmail.com",
-  sessions: 14,
+  sessions: 15,
   coaches: "CM Ivan Zhou, NM Jayden Wu, Sean Zhang",
   register: "https://docs.google.com/forms/d/e/1FAIpQLSfojqrQaTTsKwpVf0IdE7b_dnPsAZhO5XtzOk4Bo0cOZde4iA/viewform",
 };
