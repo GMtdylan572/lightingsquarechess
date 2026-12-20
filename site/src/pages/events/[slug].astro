@@ -36,7 +36,7 @@ const { event } = Astro.props as { event: Event };
 
 const parts = await Promise.all(
   event.parts.map(async (p) => {
-    if (!p.sheet) return { key: p.key, entries: null };
+    if (!p.sheet) return { key: p.key, entries: event.slug === "__SLUG__" ? null : [] };
     try {
       return { key: p.key, entries: await fetchEntries(p.sheet, {}, (event as any).withdrawn ?? []) };
     } catch (err) {

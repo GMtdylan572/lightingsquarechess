@@ -143,6 +143,7 @@ export const upcomingQuads: Upcoming[] = [
     date: "2027-03-28", display: "March 28, 2027", name: "March Quads",
     venue: venues.grEdu, format: "G/25 d5",
     register: "https://docs.google.com/forms/d/1AcZi5c0J_QxDxUnyhS5oRi2uaTXqL4lBrYsJ8Yl4LpY/viewform",
+    entries: "/events/march-quads-2027",
   },
   {
     date: "2027-04-25", display: "April 25, 2027", name: "April Quads",
@@ -160,11 +161,13 @@ export const upcomingQuads: Upcoming[] = [
     date: "2027-06-24", display: "June 24, 2027", name: "June Quads",
     venue: venues.grEdu, format: "G/25 d5",
     register: "https://docs.google.com/forms/d/e/1FAIpQLSfq6OPI9h2UgzwxOasjBaF84VjfBXvGM1EK06IdtTk_9wi-ow/viewform",
+    entries: "/events/june-quads-2027",
   },
   {
     date: "2027-07-25", display: "July 25, 2027", name: "July Quads",
     venue: venues.grEdu, format: "G/25 d5",
     register: "https://docs.google.com/forms/d/e/1FAIpQLSfvPQ_RlnNMQ6ex1ER0QH1QPy13h8AvuQgHO5AgRlhRVgfpYA/viewform",
+    entries: "/events/july-quads-2027",
   },
 ];
 
@@ -583,8 +586,8 @@ export const championship = {
 export const bayAreaCurrent = {
   term: "Spring 2027",
   title: "Chess Introduction Class",
-  dates: "January 12 to April 27, 2027",
-  short: "Jan 12–Apr 27",
+  dates: "January 12 to April 20, 2027",
+  short: "Jan 12–Apr 20",
   time: "7:00 to 8:00 PM",
   venue: venues.newConcept,
   /* Who the course is pitched at. Pages read this rather than repeating it
@@ -592,9 +595,9 @@ export const bayAreaCurrent = {
   ratings: "complete beginners to players who know the rules and some basic tactics",
   note: "Tuesdays. No class on February 16 (Presidents' Week).",
   cost: "$15 per class",
-  total: "$225 for all 15 lessons",
+  total: "$210 for all 14 lessons",
   payment: "Zelle to lightningsquarechess@gmail.com",
-  sessions: 15,
+  sessions: 14,
   coaches: "CM Ivan Zhou, NM Jayden Wu, Sean Zhang",
   register: "https://docs.google.com/forms/d/e/1FAIpQLSfojqrQaTTsKwpVf0IdE7b_dnPsAZhO5XtzOk4Bo0cOZde4iA/viewform",
 };

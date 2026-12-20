@@ -124,6 +124,58 @@
           "sheet": "1DfuUipgpkrp4vaDD8otmdNHb-OIEwU1ZIMG5EOJY1-0"
         }
       ]
+    },
+    {
+      "slug": "march-quads-2027",
+      "name": "March Quads",
+      "date": "2027-03-28",
+      "display": "Sunday, March 28, 2027",
+      "venue": "GR EDU Learning Center, 10105 S De Anza Blvd, Cupertino",
+      "time": "9:30 AM to 1 PM · G/25 d5",
+      "info": "/quads/faq",
+      "parts": [
+        {
+          "key": "main",
+          "label": "Entries",
+          "detail": "",
+          "sheet": ""
+        }
+      ]
+    },
+    {
+      "slug": "june-quads-2027",
+      "name": "June Quads",
+      "date": "2027-06-24",
+      "display": "Thursday, June 24, 2027",
+      "venue": "GR EDU Learning Center, 10105 S De Anza Blvd, Cupertino",
+      "time": "9:30 AM to 1 PM · G/25 d5",
+      "info": "/quads/faq",
+      "parts": [
+        {
+          "key": "main",
+          "label": "Entries",
+          "detail": "",
+          "sheet": ""
+        }
+      ]
+    },
+    {
+      "slug": "july-quads-2027",
+      "name": "July Quads",
+      "date": "2027-07-25",
+      "display": "Sunday, July 25, 2027",
+      "venue": "GR EDU Learning Center, 10105 S De Anza Blvd, Cupertino",
+      "time": "9:30 AM to 1 PM · G/25 d5",
+      "info": "/quads/faq",
+      "parts": [
+        {
+          "key": "main",
+          "label": "Entries",
+          "detail": "",
+          "sheet": ""
+        }
+      ]
     }
-  ]
+  ],
+  "_noSheet": "An event whose parts have no sheet yet shows an empty entry list. Once the event is added to the registry sheet, the Worker reads the entry list linked there instead."
 }

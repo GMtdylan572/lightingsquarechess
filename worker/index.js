@@ -169,7 +169,10 @@ function json(body, status = 200) {
 const ENTRIES_TTL = 60;
 
 async function entries(slug, request, ctx) {
-  const event = liveEvents.events.find((e) => e.slug === slug) || (await registryEvent(slug));
+  // A listed event with no entry sheet yet defers to the events sheet once
+  // the event is added there.
+  const listed = liveEvents.events.find((e) => e.slug === slug);
+  const event = listed && listed.parts.some((p) => p.sheet) ? listed : (await registryEvent(slug)) || listed;
   if (!event) return json({ ok: false, error: "No such event." }, 404);
 
   const cache = caches.default;
@@ -180,6 +183,7 @@ async function entries(slug, request, ctx) {
   // One sheet failing (unshared, renamed) must not hide the others.
   const parts = await Promise.all(
     event.parts.map(async (part) => {
+      if (!part.sheet) return { key: part.key, entries: [] };
       try {
         const list = await fetchEntries(part.sheet, { cf: { cacheTtl: ENTRIES_TTL, cacheEverything: true } }, event.withdrawn);
         return { key: part.key, entries: list };
