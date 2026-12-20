@@ -603,7 +603,7 @@ export const bayAreaCurrent = {
 };
 
 export const bayAreaPast = [
-  { dates: "September 8 to November 17, 2026", note: "Tuesdays · 10 sessions · No class on October 13", venue: venues.deAnza, coaches: "Master-level players" },
+  { dates: "September 8 to November 17, 2026", note: "Tuesdays · 10 sessions · No class on October 13", venue: venues.deAnza, coaches: "FM Dylan Tang, NM Austin Jin, WFM Serena Yuan" },
   { dates: "January 7 to May 6, 2026", note: "Wednesdays", venue: venues.deAnza, coaches: "FM Dylan Tang, Vicky Qin, CM Luke Widjaja" },
   { dates: "September 9 to November 18, 2025", note: "No classes on October 14", venue: venues.deAnza, coaches: "Hank, Serena, Luke, Vicky" },
   { dates: "January 7 to April 29, 2025", note: "Tuesdays, 6:30–7:30 PM PST · 15 sessions · No classes on February 18 or April 15", venue: venues.deAnza, coaches: "Vicky, Hank, Serena" },
